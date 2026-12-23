@@ -116,7 +116,7 @@ export const termsSections: LegalSection[] = [
     id: "disclaimers",
     heading: "14. Disclaimers",
     blocks: [
-      p("To the fullest extent permitted by applicable law, VOW is provided on an "as is" and "as available" basis without warranties that cannot be disclaimed by law. VOW does not warrant that the service will be uninterrupted, error-free, secure in every circumstance, or suitable for every user's needs."),
+      p("To the fullest extent permitted by applicable law, VOW is provided on an “as is” and “as available” basis without warranties that cannot be disclaimed by law. VOW does not warrant that the service will be uninterrupted, error-free, secure in every circumstance, or suitable for every user’s needs."),
       p("VOW does not promise any particular result, outcome or level of progress. You remain responsible for your goals, decisions and actions."),
     ],
   },
