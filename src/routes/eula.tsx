@@ -1,7 +1,7 @@
 import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/site/LegalPage";
-import { termsIntro, termsSections } from "@/content/terms";
+import { eulaIntro, eulaSections } from "@/content/eula";
 import { site } from "@/content/site";
 
 export const Route = createFileRoute("/eula")({
@@ -17,11 +17,11 @@ function EulaPage() {
   return <LegalPage
     eyebrow="VOW / End User Licence Agreement"
     title="End User Licence Agreement."
-    intro={termsIntro}
+    intro={eulaIntro}
     dates={[
       { label: "Effective date", value: site.policy.effectiveDate },
       { label: "Last updated", value: site.policy.lastUpdated },
     ]}
-    sections={termsSections}
+    sections={eulaSections}
   />;
 }
