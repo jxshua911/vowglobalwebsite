@@ -1,4 +1,5 @@
 import { pageHead } from "@/lib/seo";
+import { validateContactEnquiry } from "@/lib/contact-validation";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { site } from "@/content/site";
@@ -37,16 +38,7 @@ function ContactPage() {
     const website = String(data.get("website") || "");
 
     if (website.trim()) return;
-    if (
-      name.length < 1 ||
-      name.length > 100 ||
-      email.length > 240 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      enquiryType.length < 1 ||
-      enquiryType.length > 80 ||
-      message.length < 10 ||
-      message.length > 4000
-    ) {
+    if (validateContactEnquiry({ name, email, enquiryType, message })) {
       setStatus("error");
       return;
     }
