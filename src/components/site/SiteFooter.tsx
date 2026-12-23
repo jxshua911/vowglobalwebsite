@@ -16,6 +16,9 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-7 text-vow-muted">{footerTagline}</p>
+            <a href="https://www.instagram.com/vowglobal" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4">
+              Instagram · @vowglobal <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <nav>
             <p className="vow-label">Explore</p>
