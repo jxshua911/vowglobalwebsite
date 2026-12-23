@@ -54,6 +54,7 @@ function ContactPage() {
         },
         body: JSON.stringify({
           action: "contact",
+          channel: "general",
           name,
           email,
           subject: `Website enquiry — ${enquiryType}`,
@@ -111,10 +112,10 @@ function ContactPage() {
             <div className="mt-8 border border-vow-border bg-vow-bg p-5">
               <p className="vow-label">Prefer email?</p>
               <a
-                href={`mailto:${site.supportEmail}`}
+                href={`mailto:${site.contactEmail}`}
                 className="mt-3 inline-block break-all text-base font-semibold underline underline-offset-4"
               >
-                {site.supportEmail}
+                {site.contactEmail}
               </a>
               <p className="mt-3 text-sm leading-6 text-vow-muted">
                 You can contact the VOW team directly at this address.
@@ -136,8 +137,8 @@ function ContactPage() {
                 <p className="font-semibold">Your enquiry was submitted.</p>
                 <p className="mt-1 text-sm leading-6 text-vow-muted">
                   {emailSent
-                    ? "The VOW team’s contact inbox was notified."
-                    : <>Your enquiry was saved, but an email notification could not be confirmed. You can also write to <a className="underline underline-offset-4" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</>}
+                    ? "The VOW general enquiries inbox was notified."
+                    : <>Your enquiry was saved, but an email notification could not be confirmed. You can also write to <a className="underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>}
                 </p>
               </div>
             )}
@@ -145,7 +146,7 @@ function ContactPage() {
               <div role="alert" className="mb-7 border border-vow-border bg-vow-surface p-5">
                 <p className="font-semibold">Your enquiry couldn’t be submitted.</p>
                 <p className="mt-1 text-sm leading-6 text-vow-muted">
-                  Please try again or email <a className="underline underline-offset-4" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
+                  Please try again or email <a className="underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
                 </p>
               </div>
             )}
