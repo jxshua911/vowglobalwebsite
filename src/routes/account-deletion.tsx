@@ -230,7 +230,7 @@ function AccountDeletionPage() {
         <section className="mt-14 border-y border-vow-border py-12 sm:mt-20 sm:py-16">
           <p className="vow-label">The 14-day grace period</p>
           <div className="mt-5 grid gap-8 md:grid-cols-3">
-            <div><h3 className="text-xl">Day 0</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You request deletion. VOW records the request and the date your account is scheduled for permanent deletion.</p></div>
+            <div><h3 className="text-xl">Day 0</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You request deletion. VOW records the request, disconnects optional integrations and remote-push registrations, and schedules permanent deletion after 14 days.</p></div>
             <div><h3 className="text-xl">Days 1–13</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You can contact VOW Support to resolve an issue or cancel the deletion request. If you restore the account, reconnect any integrations you still want to use.</p></div>
             <div><h3 className="text-xl">Day 14</h3><p className="mt-2 text-sm leading-6 text-vow-muted">The account is permanently deleted if the request has not been cancelled.</p></div>
           </div>
