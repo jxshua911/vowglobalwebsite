@@ -77,7 +77,7 @@ export const privacySections: LegalSection[] = [
     id: "cookies-and-analytics",
     heading: "9. Cookies and Website Analytics",
     blocks: [
-      p("The website uses an essential cookie and local browser storage to remember your cookie preference. This lets the site remember whether you accepted optional analytics or chose essential cookies only."),
+      p("The website uses an essential first-party cookie and local browser storage to remember your cookie preference. The cookie is set for up to one year. This lets the site remember whether you accepted optional analytics or chose essential cookies only; you can clear or change the preference through your browser and the website controls."),
       p("If you accept analytics cookies, and an analytics ID is configured for the website, the site loads Google Analytics. The website's analytics configuration enables IP anonymisation. Analytics is not loaded before you accept it. You can decline optional analytics or reopen the cookie settings to change your choice."),
       p("The VOW app's local storage and device preferences are app functionality; they are not the website's analytics cookies. VOW does not use this policy to claim that every browser or device setting is an HTTP cookie."),
     ],
