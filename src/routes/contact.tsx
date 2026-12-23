@@ -146,7 +146,6 @@ function ContactPage() {
                   {emailSent
                     ? "The VOW team’s contact inbox was notified."
                     : <>Your enquiry was saved, but an email notification could not be confirmed. You can also write to <a className="underline underline-offset-4" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.</>}
-                }
                 </p>
               </div>
             )}
