@@ -37,20 +37,22 @@ export function Waitlist() {
       });
 
       if (response.ok) {
-        const netlifyResponse = await fetch("/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            "form-name": "vow-waitlist",
-            email: email.trim().toLowerCase(),
-          }).toString(),
-        });
-
         // Supabase is the primary waitlist record. Netlify Forms is a secondary
         // capture, so its failure must not tell someone their successful signup failed.
-        void netlifyResponse;
+        try {
+          await fetch("/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+            },
+            body: new URLSearchParams({
+              "form-name": "vow-waitlist",
+              email: email.trim().toLowerCase(),
+            }).toString(),
+          });
+        } catch {
+          // The primary Supabase signup has already succeeded.
+        }
         setEmail("");
         setStatus("success");
         return;
