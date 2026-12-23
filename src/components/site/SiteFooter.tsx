@@ -1,8 +1,11 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { site } from "@/content/site";
 
 export function SiteFooter() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const showContactLink = !["/founder", "/terms", "/terms-and-services"].includes(pathname);
+
   return (
     <footer className="border-t border-vow-border bg-vow-bg text-vow-ink">
       <div className="container-site py-14">
@@ -16,6 +19,7 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-3 text-sm">
               <li><Link to="/founder">Founder</Link></li>
               <li><Link to="/support">Support</Link></li>
+              {showContactLink && <li><Link to="/contact">Contact</Link></li>}
               <li><Link to="/early-access">Get early access</Link></li>
             </ul>
           </nav>
