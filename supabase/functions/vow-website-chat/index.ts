@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
+import { normalizeContactEmail } from "./contact-validation.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -165,13 +166,13 @@ Deno.serve(async (req) => {
     }
     if (action === "contact") {
       const name = clean(body?.name, 120);
-      const email = clean(body?.email, 240);
+      const email = normalizeContactEmail(body?.email);
       const subject = clean(body?.subject, 240);
       const message = clean(body?.message, 6000);
       const honeypot = clean(body?.website, 120);
       if (honeypot) return json({ ok: true });
-      if (!email || !message) return json({ error: "Email and message are required." }, 400);
-      if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return json({ error: "Please enter a valid email address." }, 400);
+      if (!email) return json({ error: "Please enter a valid email address." }, 400);
+      if (!message) return json({ error: "Email and message are required." }, 400);
       if (!(await enforceVisitorRateLimit(req, undefined, 5))) {
         return json({ error: "Too many requests. Please try again in a moment." }, 429);
       }
