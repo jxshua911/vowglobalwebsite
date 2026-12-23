@@ -48,11 +48,9 @@ export function Waitlist() {
           }).toString(),
         });
 
-        if (!netlifyResponse.ok) {
-          setStatus("error");
-          return;
-        }
-
+        // Supabase is the primary waitlist record. Netlify Forms is a secondary
+        // capture, so its failure must not tell someone their successful signup failed.
+        void netlifyResponse;
         setEmail("");
         setStatus("success");
         return;
