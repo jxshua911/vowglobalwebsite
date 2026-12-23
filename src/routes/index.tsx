@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  ["01", "Set your goal", "Define what you want to achieve. Give the goal a clear outcome and a direction you can work towards."],
-  ["02", "Build your plan", "VOW turns your goal into a personalised sequence of steps and milestones, so the next move is clear."],
-  ["03", "Do the work", "Turn those steps into sessions, track what gets done and use your reviews to decide what comes next."],
+  ["01", "Start with what matters", "Begin with something you would like to work towards. It can be a big ambition or a small change."],
+  ["02", "See a way forward", "VOW turns that goal into a personalised sequence of practical steps and milestones, helping you see what could come next."],
+  ["03", "Make room for progress", "Bring planned steps into your routine, keep track as you go and review what is working. When life shifts, your next step can shift too."],
 ];
 
 function ProductVisual() {
@@ -119,7 +119,7 @@ function Home() {
         <div className="container-site py-20 sm:py-28">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="vow-label !text-vow-ink">Built for follow-through</p>
+              <p className="vow-label !text-vow-ink">A little structure for what matters</p>
               <h2 className="mt-5 max-w-4xl text-[clamp(3rem,7vw,6.5rem)] leading-[.86]">A plan that can move<br />with real life.</h2>
             </div>
             <div className="lg:col-span-4">
