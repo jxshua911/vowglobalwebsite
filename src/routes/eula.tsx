@@ -8,7 +8,7 @@ export const Route = createFileRoute("/eula")({
   head: () => pageHead({
     path: "/eula",
     title: "End User License Agreement - VOW | EULA",
-    description: "Read VOW's End User License Agreement (EULA). Understand the licensing terms for using our AI goal planning application.",
+    description: "Read the licence terms governing installation and personal use of the VOW application.",
   }),
   component: EulaPage,
 });
