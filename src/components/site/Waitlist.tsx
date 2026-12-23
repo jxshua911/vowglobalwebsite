@@ -78,7 +78,7 @@ export function Waitlist() {
             Join the VOW waitlist.
           </h2>
           <p className="mx-auto mt-6 max-w-[52ch] leading-[1.8] text-vow-muted">
-            Be the first to know when VOW launches. Get early access, special offers and direct support.
+            Join the list to hear when VOW is ready and receive updates about early access.
           </p>
 
           <form
@@ -121,10 +121,10 @@ export function Waitlist() {
 
           <div aria-live="polite" className="mt-4 min-h-6 text-sm">
             {status === "success" && (
-              <p className="text-green-700">You’re on the list. We’ll see you at launch.</p>
+              <p className="text-green-700">Thanks for your interest. We’ll let you know when VOW is ready.</p>
             )}
             {status === "duplicate" && (
-              <p className="text-vow-muted">That email is already on the list. You’re all set.</p>
+              <p className="text-vow-muted">That email is already on the list. You’re all set — we’ll keep you updated.</p>
             )}
             {status === "error" && (
               <p className="text-red-700">Something went wrong. Please try again in a moment.</p>
