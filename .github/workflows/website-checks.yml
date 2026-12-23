@@ -36,6 +36,9 @@ jobs:
           name: website-bun-lock
           path: bun.lock
 
+      - name: Tests
+        run: bun run test
+
       - name: Lint
         run: bun run lint
 
