@@ -2,7 +2,7 @@ import { site } from "./site";
 import { p, ul, type LegalSection } from "./legal-types";
 
 export const termsIntro =
-  "These Terms govern access to the VOW website, early-access programme and VOW application. VOW is operated by " + site.operator + " ("VOW", "we", "us"). By using the service or creating an account, you agree to these Terms, subject to any rights that cannot be limited by law.";
+  "These Terms govern access to the VOW website, early-access programme and VOW application. VOW is operated by " + site.operator + " as the VOW service operator. By using the service or creating an account, you agree to these Terms, subject to any rights that cannot be limited by law.";
 
 export const termsSections: LegalSection[] = [
   {
