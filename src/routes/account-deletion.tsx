@@ -148,7 +148,7 @@ function AccountDeletionPage() {
           <p className="vow-label">Account deletion</p>
           <h1 className="mt-4 max-w-5xl text-5xl leading-none sm:text-7xl">Your account.<br />Your decision.</h1>
           <p className="mt-7 max-w-2xl text-lg leading-7 text-vow-muted">
-            Request deletion of your VOW account online or from the VOW app. Deletion is permanent after the 14-day grace period.
+            Request deletion of your VOW account online or from the VOW app. Your account can be restored for 14 days; connected services and remote-push registrations are removed when the request is accepted.
           </p>
         </div>
       </header>
@@ -160,7 +160,7 @@ function AccountDeletionPage() {
             <p className="vow-label">Online deletion</p>
             <h2 className="mt-5 text-4xl leading-none sm:text-5xl">Delete your account online.</h2>
             <p className="mt-6 max-w-xl leading-7 text-vow-muted">
-              Sign in to verify that you control the account, then request deletion. You can cancel the request during the 14-day grace period.
+              Sign in to verify that you control the account, then request deletion. You can restore your account during the 14-day grace period. Google Calendar and Strava connections and remote-push registrations are removed when the request is accepted; you may need to reconnect services after restoring.
             </p>
 
             {!session ? (
@@ -185,7 +185,7 @@ function AccountDeletionPage() {
                   <div className="mt-6 border border-vow-border bg-vow-surface p-6">
                     <p className="font-medium">Deletion requested.</p>
                     <p className="mt-3 text-sm leading-6 text-vow-muted">
-                      Your account is scheduled for permanent deletion{deleteAt ? " on " + new Date(deleteAt).toLocaleDateString() : ""}. You can cancel before then.
+                      Your account is scheduled for permanent deletion{deleteAt ? " on " + new Date(deleteAt).toLocaleDateString() : ""}. You can cancel before then. Optional integrations and remote-push registrations have already been disconnected.
                     </p>
                     <button onClick={cancelDeletion} className="vow-btn-ghost mt-6">Cancel deletion</button>
                   </div>
@@ -196,7 +196,7 @@ function AccountDeletionPage() {
                   </div>
                 ) : (
                   <div className="mt-6 border border-vow-border p-6">
-                    <p className="text-sm leading-7 text-vow-muted">This starts a 14-day grace period. After it ends, your account and associated VOW data will be permanently deleted, subject to information VOW is legally required to retain.</p>
+                    <p className="text-sm leading-7 text-vow-muted">This starts a 14-day grace period. Optional Google Calendar and Strava connections and remote-push registrations are removed when the request is accepted. After the grace period, the account and associated VOW data enter the permanent-purge process, subject to information VOW is legally required to retain.</p>
                     {error && <p role="alert" className="mt-4 text-sm text-vow-muted">{error}</p>}
                     <button onClick={requestDeletion} disabled={status === "requesting"} className="vow-btn-primary mt-6 disabled:opacity-50">
                       {status === "requesting" ? "Requesting..." : "Request account deletion"} <span aria-hidden>→</span>
@@ -231,7 +231,7 @@ function AccountDeletionPage() {
           <p className="vow-label">The 14-day grace period</p>
           <div className="mt-5 grid gap-8 md:grid-cols-3">
             <div><h3 className="text-xl">Day 0</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You request deletion. VOW records the request and the date your account is scheduled for permanent deletion.</p></div>
-            <div><h3 className="text-xl">Days 1–13</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You can contact VOW Support to resolve an issue or cancel the deletion request.</p></div>
+            <div><h3 className="text-xl">Days 1–13</h3><p className="mt-2 text-sm leading-6 text-vow-muted">You can contact VOW Support to resolve an issue or cancel the deletion request. If you restore the account, reconnect any integrations you still want to use.</p></div>
             <div><h3 className="text-xl">Day 14</h3><p className="mt-2 text-sm leading-6 text-vow-muted">The account is permanently deleted if the request has not been cancelled.</p></div>
           </div>
         </section>
