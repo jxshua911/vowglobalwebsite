@@ -7,7 +7,7 @@ import { site } from "@/content/site";
 export const Route = createFileRoute("/eula")({
   head: () => pageHead({
     path: "/eula",
-    title: "End User License Agreement - VOW | EULA",
+    title: "End User Licence Agreement - VOW | EULA",
     description: "Read the licence terms governing installation and personal use of the VOW application.",
   }),
   component: EulaPage,
