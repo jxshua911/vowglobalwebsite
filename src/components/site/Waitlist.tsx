@@ -68,7 +68,6 @@ export function Waitlist() {
             onSubmit={handleSubmit}
             className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center"
           >
-            <input type="hidden" name="form-name" value="vow-waitlist" />
             <label className="sr-only" htmlFor="vow-waitlist-email">Email address</label>
             <input
               id="vow-waitlist-email"
