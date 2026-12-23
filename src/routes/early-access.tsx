@@ -70,7 +70,7 @@ function EarlyAccessPage() {
                   Is VOW available now?
                   <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is preparing for launch. Join the waitlist to hear from us when early access is available.</p>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is preparing for launch. Leave your email above and we’ll let you know when early access opens.</p>
               </details>
               <details className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
