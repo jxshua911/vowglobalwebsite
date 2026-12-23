@@ -6,7 +6,7 @@ import { useState } from "react";
 export const Route = createFileRoute("/")({
   head: () => pageHead({
     path: "/",
-    title: "VOW",
+    title: "VOW | Personalised goal planning",
     description: "Make space for what matters to you. VOW is a goal-planning app that turns what you want to achieve into a personalised, step-by-step plan — so you know what to do, how to do it, and what comes next.",
   }),
   component: Home,
