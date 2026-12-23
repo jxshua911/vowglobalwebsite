@@ -108,8 +108,8 @@ export const termsSections: LegalSection[] = [
     id: "account-deletion-and-termination",
     heading: "13. Account Deletion and Termination",
     blocks: [
-      p("You may stop using VOW at any time and request account deletion through the app or the online account-deletion page. Account deletion begins with a 14-day grace period during which the request can be cancelled. After that period, the account is queued for permanent deletion under the process described in the Privacy Policy."),
-      p("VOW may restrict or suspend access where reasonably necessary to protect users, the service or connected systems, or where you materially breach these Terms. Third-party records and legally required records may remain subject to the providers' or applicable retention rules."),
+      p("You may stop using VOW at any time and request account deletion through the app or the online account-deletion page. Account deletion begins with a 14-day grace period during which the request can be cancelled. When the request is accepted, optional Google Calendar and Strava connection records and remote-push registrations are removed and the server-side reminder preference is disabled. If you restore your account during the grace period, you may need to reconnect those services and enable reminders again."),
+      p("After the grace period, the account is queued for permanent deletion under the process described in the Privacy Policy. VOW may restrict or suspend access where reasonably necessary to protect users, the service or connected systems, or where you materially breach these Terms. Third-party records and legally required records may remain subject to the providers' or applicable retention rules."),
     ],
   },
   {
