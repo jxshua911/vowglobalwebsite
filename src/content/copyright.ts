@@ -32,7 +32,7 @@ export const copyrightSections: LegalSection[] = [
     id: "reporting-concerns",
     heading: "4. Reporting an Intellectual-Property Concern",
     blocks: [
-      p("If you believe material on the VOW website or in the service infringes your copyright or other intellectual-property rights, contact VOW with the subject "Copyright concern" and include:"),
+      p("If you believe material on the VOW website or in the service infringes your copyright or other intellectual-property rights, contact VOW with the subject line Copyright concern and include:"),
       ul([
         "A description of the work or right you believe has been infringed.",
         "The location or a clear description of the material you are concerned about.",
