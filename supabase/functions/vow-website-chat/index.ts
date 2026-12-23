@@ -35,15 +35,23 @@ function escapeHtml(value: string) {
   })[char] || char);
 }
 
-async function sendSupportNotification(input: { id: string; name: string; email: string; subject: string; message: string }) {
+type ContactChannel = "general" | "support";
+
+async function sendContactNotification(input: { id: string; name: string; email: string; subject: string; message: string; channel: ContactChannel }) {
   const apiKey = Deno.env.get("RESEND_API_KEY");
   if (!apiKey) return false;
 
-  const recipient = Deno.env.get("SUPPORT_RECIPIENT_EMAIL") || "support@vowglobal.online";
-  const sender = Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW Support <support@vowglobal.online>";
+  const isGeneral = input.channel === "general";
+  const recipient = isGeneral
+    ? (Deno.env.get("CONTACT_RECIPIENT_EMAIL") || "vowglobalapp@gmail.com")
+    : (Deno.env.get("SUPPORT_RECIPIENT_EMAIL") || "support@vowglobal.online");
+  const sender = isGeneral
+    ? (Deno.env.get("VOW_CONTACT_FROM_EMAIL") || Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW <support@vowglobal.online>")
+    : (Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW Support <support@vowglobal.online>");
+  const label = isGeneral ? "Enquiry" : "Support";
   const safeName = escapeHtml(input.name || "Not provided");
   const safeEmail = escapeHtml(input.email);
-  const safeSubject = escapeHtml(input.subject || "General support");
+  const safeSubject = escapeHtml(input.subject || (isGeneral ? "General enquiry" : "General support"));
   const safeMessage = escapeHtml(input.message).replace(/\n/g, "<br>");
 
   const response = await fetch("https://api.resend.com/emails", {
@@ -53,15 +61,15 @@ async function sendSupportNotification(input: { id: string; name: string; email:
       from: sender,
       to: [recipient],
       reply_to: input.email,
-      subject: `[VOW Support] ${input.subject || "New support request"}`,
-      html: `<h2>New VOW support request</h2><p><strong>Reference:</strong> ${escapeHtml(input.id)}</p><p><strong>Name:</strong> ${safeName}</p><p><strong>Reply to:</strong> ${safeEmail}</p><p><strong>Topic:</strong> ${safeSubject}</p><hr><p>${safeMessage}</p>`,
-      text: `New VOW support request\nReference: ${input.id}\nName: ${input.name || "Not provided"}\nReply to: ${input.email}\nTopic: ${input.subject || "General support"}\n\n${input.message}`,
+      subject: `[VOW ${label}] ${input.subject || (isGeneral ? "New enquiry" : "New support request")}`,
+      html: `<h2>New VOW ${label.toLowerCase()}</h2><p><strong>Reference:</strong> ${escapeHtml(input.id)}</p><p><strong>Name:</strong> ${safeName}</p><p><strong>Reply to:</strong> ${safeEmail}</p><p><strong>Topic:</strong> ${safeSubject}</p><hr><p>${safeMessage}</p>`,
+      text: `New VOW ${label.toLowerCase()}\nReference: ${input.id}\nName: ${input.name || "Not provided"}\nReply to: ${input.email}\nTopic: ${input.subject || (isGeneral ? "General enquiry" : "General support")}\n\n${input.message}`,
     }),
   });
 
   if (!response.ok) {
     const detail = await response.text();
-    console.error("support-email-send-failed", response.status, detail.slice(0, 500));
+    console.error(`contact-email-send-failed-${input.channel}`, response.status, detail.slice(0, 500));
     return false;
   }
   return true;
@@ -175,17 +183,19 @@ Deno.serve(async (req) => {
         .single();
       if (error) throw error;
 
+      const channel: ContactChannel = body?.channel === "general" ? "general" : "support";
       let emailSent = false;
       try {
-        emailSent = await sendSupportNotification({
+        emailSent = await sendContactNotification({
           id: data.id,
           name,
           email,
-          subject: subject || "General support",
+          subject: subject || (channel === "general" ? "General enquiry" : "General support"),
           message,
+          channel,
         });
       } catch (sendError) {
-        console.error("support-email-exception", sendError instanceof Error ? sendError.message : String(sendError));
+        console.error("contact-email-exception", sendError instanceof Error ? sendError.message : String(sendError));
       }
       return json({ ok: true, submission: data, email_sent: emailSent });
     }
