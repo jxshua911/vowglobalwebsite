@@ -40,7 +40,7 @@ function ContactPage() {
     if (
       name.length < 1 ||
       name.length > 100 ||
-      email.length > 254 ||
+      email.length > 240 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       enquiryType.length < 1 ||
       enquiryType.length > 80 ||
@@ -167,7 +167,7 @@ function ContactPage() {
                 </label>
                 <label className="block">
                   <span className="vow-label">Email address</span>
-                  <input required maxLength={254} type="email" name="email" autoComplete="email" className="vow-field" placeholder="you@example.com" />
+                  <input required maxLength={240} type="email" name="email" autoComplete="email" className="vow-field" placeholder="you@example.com" />
                 </label>
               </div>
               <label className="block">
