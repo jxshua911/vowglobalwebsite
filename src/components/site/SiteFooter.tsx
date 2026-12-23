@@ -36,7 +36,7 @@ export function SiteFooter() {
               <li><Link to="/privacy-policy">Privacy Policy</Link></li>
               <li><Link to="/terms-and-services">Terms of Service</Link></li>
               <li><Link to="/eula">EULA</Link></li>
-              <li><Link to="/copyright">Copyright / DMCA</Link></li>
+              <li><Link to="/copyright">Copyright and intellectual property</Link></li>
               <li><Link to="/account-deletion">Account deletion</Link></li>
               <li><Link to="/support">Support</Link></li>
             </ul>
