@@ -2,7 +2,7 @@ import { site } from "./site";
 import { p, ul, type LegalSection } from "./legal-types";
 
 export const eulaIntro =
-  "This End User Licence Agreement ("EULA") governs installation and use of the VOW application. The application is made available by " + site.operator + " ("VOW", "we", "us"). This EULA should be read together with the VOW Terms of Service and Privacy Policy.";
+  "This End User Licence Agreement (EULA) governs installation and use of the VOW application. The application is made available by " + site.operator + " as the VOW service operator. This EULA should be read together with the VOW Terms of Service and Privacy Policy.";
 
 export const eulaSections: LegalSection[] = [
   {
