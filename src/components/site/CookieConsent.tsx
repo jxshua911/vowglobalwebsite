@@ -43,8 +43,8 @@ export function CookieConsent() {
             <p className="vow-label">Cookies</p>
             <h2>A small choice about cookies.</h2>
             <p>
-              VOW uses essential cookies to keep the website working. With your permission,
-              analytics cookies help us understand anonymous site usage and improve the experience.
+              VOW uses essential cookies to remember your preferences. With your permission,
+              optional analytics cookies help us understand how the website is used and improve it.
             </p>
           </div>
           <div className="vow-cookie-actions">
@@ -103,7 +103,7 @@ export function CookieConsent() {
                 <span>
                   <span className="block font-semibold">Analytics cookies</span>
                   <span className="mt-1 block text-sm leading-6 text-vow-muted">
-                    Optional, anonymous usage measurement to help improve VOW.
+                    Optional website usage measurement through Google Analytics.
                   </span>
                 </span>
                 <input
