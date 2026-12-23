@@ -21,6 +21,9 @@ function EarlyAccessPage() {
           <p className="mt-7 max-w-2xl text-lg leading-7 text-vow-muted">
             You do not need every step figured out before you begin. Join the waitlist to hear when VOW is ready and see how it can help you turn a goal that matters into a plan you can work through.
           </p>
+          <a href="#waitlist" className="vow-btn-primary mt-8">
+            Join the waitlist <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </header>
 
@@ -67,7 +70,7 @@ function EarlyAccessPage() {
                   Is VOW available now?
                   <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is preparing for launch. Join the waitlist and we’ll send an update when it is ready. We will not ask you to commit to a launch date that has not been confirmed.</p>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is preparing for launch. Join the waitlist to hear from us when early access is available.</p>
               </details>
               <details className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
