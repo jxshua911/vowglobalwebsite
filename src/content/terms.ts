@@ -33,7 +33,7 @@ export const termsSections: LegalSection[] = [
     id: "your-content",
     heading: "4. Your Content",
     blocks: [
-      p("You retain ownership of goals, plans, journal entries, reviews, reference links and other material you submit or create in VOW ("Your Content"). You grant VOW a limited licence to host, store, process, reproduce and display Your Content only as needed to operate, secure and provide the features you use, including AI-assisted planning you request."),
+      p("You retain ownership of goals, plans, journal entries, reviews, reference links and other material you submit or create in VOW (Your Content). You grant VOW a limited licence to host, store, process, reproduce and display Your Content only as needed to operate, secure and provide the features you use, including AI-assisted planning you request."),
       p("You are responsible for Your Content and must have the rights needed to submit it. Do not upload or share material that is unlawful, infringes another person's rights, or contains information you do not have permission to provide."),
     ],
   },
