@@ -128,8 +128,9 @@ export const privacySections: LegalSection[] = [
     heading: "14. App Account Deletion",
     blocks: [
       p("You can request app-account deletion in VOW or through the online account-deletion page. A 14-day grace period begins when the request is accepted; during this period, you can restore the account by signing in or use the available cancellation flow."),
-      p("When the request reaches permanent-purge eligibility, VOW's server process removes the account's stored goal-resource objects and authentication user, deletes connected Google Calendar and Strava connection records and push-device registrations, and removes other user-linked records handled by the purge process. Payment-event records that need to remain for accounting are anonymised where supported."),
-      p("VOW attempts to revoke Google and Strava access tokens and to handle active subscription cancellation where the provider supports it. External providers may retain information under their own policies, and VOW cannot guarantee that every third-party copy or backup disappears immediately."),
+      p("As part of accepting the request, VOW attempts to revoke Google and Strava access tokens, deletes the corresponding connection records, removes remote-push device registrations and disables the server-side reminder preference. These connected features may therefore stop immediately, even while the account remains restorable. If you restore the account, you may need to reconnect services and enable reminders again."),
+      p("After the 14-day grace period expires, VOW's permanent-purge process removes stored goal-resource objects, user-linked moderation/IP records and the authentication user. Payment-event records that need to remain for accounting are anonymised where supported. The purge process may also trigger deletion of other user-linked records according to their database relationships."),
+      p("External providers may retain information under their own policies, and VOW cannot guarantee that every third-party copy, provider log or backup disappears immediately."),
     ],
   },
   {
