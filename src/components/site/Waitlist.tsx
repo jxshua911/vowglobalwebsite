@@ -31,7 +31,7 @@ export function Waitlist() {
         body: JSON.stringify({
           action: "waitlist",
           email: email.trim().toLowerCase(),
-          source: "website-connect",
+          source: "website-early-access",
           website: String(formData.get("website") || ""),
         }),
       });
@@ -121,7 +121,7 @@ export function Waitlist() {
 
           <div aria-live="polite" className="mt-4 min-h-6 text-sm">
             {status === "success" && (
-              <p className="text-green-700">Thanks for your interest. We’ll let you know when VOW is ready.</p>
+              <p className="text-green-700">Thanks for your interest in VOW. You’re on the list.</p>
             )}
             {status === "duplicate" && (
               <p className="text-vow-muted">That email is already on the list. You’re all set — we’ll keep you updated.</p>
@@ -130,6 +130,9 @@ export function Waitlist() {
               <p className="text-red-700">Something went wrong. Please try again in a moment.</p>
             )}
           </div>
+          <p className="mt-5 text-xs leading-6 text-vow-muted">
+            You can read how VOW handles your information in the <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.
+          </p>
         </div>
       </div>
     </section>
