@@ -5,8 +5,8 @@ import { Waitlist } from "@/components/site/Waitlist";
 export const Route = createFileRoute("/early-access")({
   head: () => pageHead({
     path: "/early-access",
-    title: "Join the VOW waitlist | Early access",
-    description: "There is something you have been wanting to start. Join the VOW waitlist to hear when the goal-planning app is ready and learn how it can help you find a clear next step.",
+    title: "Get early access to VOW",
+    description: "Be among the first to try VOW, a goal-planning app that turns what matters to you into practical next steps.",
   }),
   component: EarlyAccessPage,
 });
@@ -19,10 +19,10 @@ function EarlyAccessPage() {
           <p className="vow-label">VOW / Early Access</p>
           <h1 className="mt-4 max-w-5xl text-5xl leading-[.96] sm:text-7xl">There’s something you’ve been wanting to start.</h1>
           <p className="mt-7 max-w-2xl text-lg leading-7 text-vow-muted">
-            You do not need every step figured out before you begin. Join the waitlist to hear when VOW is ready and see how it can help you turn a goal that matters into a plan you can work through.
+            You do not need every step figured out before you begin. VOW helps turn a goal that matters into a practical plan you can work through. Leave your email below and we’ll let you know when early access is available.
           </p>
           <a href="#waitlist" className="vow-btn-primary mt-8">
-            Join the waitlist <span aria-hidden="true">↓</span>
+            Get early access <span aria-hidden="true">↓</span>
           </a>
         </div>
       </header>
@@ -37,7 +37,7 @@ function EarlyAccessPage() {
               <h2 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5.8rem)] leading-[.88] text-vow-ink">A next step, when you’re ready.</h2>
             </div>
             <p className="max-w-xl leading-[1.8] text-vow-ink/70 lg:col-span-5 lg:pb-1">
-              VOW helps you shape a goal into practical steps, give those steps a place in your week and review your progress as you go. Join the waitlist to hear when it is ready.
+              VOW helps you shape a goal into practical steps, give those steps a place in your week and review your progress as you go.
             </p>
           </div>
         </div>
@@ -48,7 +48,7 @@ function EarlyAccessPage() {
             <div>
               <p className="vow-label">A few questions</p>
               <h2 className="mt-4 max-w-md text-[clamp(2.5rem,5vw,4.5rem)] leading-[.94]">Before you join.</h2>
-              <p className="mt-5 max-w-sm leading-7 text-vow-muted">A little more about what VOW is and what joining the list means.</p>
+              <p className="mt-5 max-w-sm leading-7 text-vow-muted">A little more about VOW and how early access works.</p>
             </div>
             <div className="divide-y divide-vow-border border-y border-vow-border">
               <details className="group py-6">
@@ -77,13 +77,13 @@ function EarlyAccessPage() {
                   What happens when I join the waitlist?
                   <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">Your email is added to the VOW launch list so we can let you know about availability and early-access updates. You can read more in our <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.</p>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">Your email is added to our launch list so we can contact you about VOW’s availability and early-access updates. It does not create a VOW app account.</p>
               </details>
             </div>
           </div>
           <div className="mt-12 flex flex-col gap-5 border-t border-vow-border pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-sm leading-7 text-vow-muted">You can start with one thing that matters to you. The rest can become clearer along the way.</p>
-            <a href="#waitlist" className="vow-btn-primary">Join the waitlist <span aria-hidden="true">→</span></a>
+            <a href="#waitlist" className="vow-btn-primary">Request early access <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
