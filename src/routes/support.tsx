@@ -40,6 +40,7 @@ function SupportPage() {
         headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "contact",
+          channel: "support",
           name: String(data.get("name") || ""),
           email: String(data.get("email") || ""),
           subject: String(data.get("reason") || "General support"),
