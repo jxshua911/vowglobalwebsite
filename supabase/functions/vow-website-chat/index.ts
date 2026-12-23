@@ -43,8 +43,8 @@ async function sendContactNotification(input: { id: string; name: string; email:
 
   const isGeneral = input.channel === "general";
   const recipient = isGeneral
-    ? (Deno.env.get("CONTACT_RECIPIENT_EMAIL") || "vowglobalapp@gmail.com")
-    : (Deno.env.get("SUPPORT_RECIPIENT_EMAIL") || "support@vowglobal.online");
+    ? "vowglobalapp@gmail.com"
+    : "support@vowglobal.online";
   const sender = isGeneral
     ? (Deno.env.get("VOW_CONTACT_FROM_EMAIL") || Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW <support@vowglobal.online>")
     : (Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW Support <support@vowglobal.online>");
