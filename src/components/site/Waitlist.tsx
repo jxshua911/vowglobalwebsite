@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { site } from "@/content/site";
 
 const SUPABASE_URL = "https://vqsrdausvmfjayffxiuh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_M6qmsILtc2ORJ_3tSe5OQg_Fv6RaTib";
@@ -37,20 +36,6 @@ export function Waitlist() {
       });
 
       if (response.ok) {
-        // Supabase is the primary waitlist record. Netlify Forms is a secondary
-        // capture, so its failure must not tell someone their successful signup failed.
-        void fetch("/", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: new URLSearchParams({
-            "form-name": "vow-waitlist",
-            email: email.trim().toLowerCase(),
-          }).toString(),
-        }).catch(() => {
-          // The primary Supabase signup has already succeeded.
-        });
         setEmail("");
         setStatus("success");
         return;
@@ -73,17 +58,13 @@ export function Waitlist() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="vow-label">Coming Soon</p>
           <h2 className="mt-5 text-[clamp(2.6rem,5vw,4.5rem)] leading-[.92]">
-            Join the VOW waitlist.
+            Be among the first to try VOW.
           </h2>
           <p className="mx-auto mt-6 max-w-[52ch] leading-[1.8] text-vow-muted">
-            Join the list to hear when VOW is ready and receive updates about early access.
+            Leave your email and we’ll let you know when early access is available, along with occasional updates from VOW.
           </p>
 
           <form
-            name="vow-waitlist"
-            method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="website"
             onSubmit={handleSubmit}
             className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center"
           >
@@ -113,13 +94,13 @@ export function Waitlist() {
               disabled={status === "loading"}
               className="vow-btn-primary whitespace-nowrap disabled:opacity-50"
             >
-              {status === "loading" ? "Joining..." : "Join waitlist"}
+              {status === "loading" ? "Sending..." : "Request an invitation"}
             </button>
           </form>
 
           <div aria-live="polite" className="mt-4 min-h-6 text-sm">
             {status === "success" && (
-              <p className="text-green-700">Thanks for your interest in VOW. You’re on the list.</p>
+              <p className="text-green-700">Thanks — you’re on the list. We’ll be in touch when early access opens.</p>
             )}
             {status === "duplicate" && (
               <p className="text-vow-muted">That email is already on the list. You’re all set — we’ll keep you updated.</p>
@@ -129,7 +110,7 @@ export function Waitlist() {
             )}
           </div>
           <p className="mt-5 text-xs leading-6 text-vow-muted">
-            You can read how VOW handles your information in the <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.
+            We’ll use your email for VOW availability and early-access updates. See the <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.
           </p>
         </div>
       </div>
