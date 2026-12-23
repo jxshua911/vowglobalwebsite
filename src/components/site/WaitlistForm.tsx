@@ -55,10 +55,6 @@ export function WaitlistForm() {
   return (
     <div>
       <form onSubmit={submit} className="space-y-4">
-        <label className="flex items-start gap-3 text-sm leading-6 text-vow-muted">
-          <input required type="checkbox" name="consent" className="mt-1 size-4 accent-current" />
-          <span>I agree to receive VOW launch updates by email. I can unsubscribe at any time.</span>
-        </label>
         <div className="flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="waitlist-email">Email address</label>
         <input
@@ -81,19 +77,19 @@ export function WaitlistForm() {
           className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <button type="submit" disabled={status === "loading"} className="vow-btn-primary min-h-12 px-6 disabled:cursor-wait disabled:opacity-50">
-          {status === "loading" ? "Joining..." : "Get early access"}
+          {status === "loading" ? "Sending..." : "Request an invitation"}
           <span aria-hidden>→</span>
         </button>
         </div>
       </form>
 
       <p className="mt-4 text-xs leading-6 text-vow-muted">
-        Join the VOW launch list. We’ll email you when early access opens.
+        We’ll use your email to let you know when early access is available and to share occasional VOW updates. See the <a href="/privacy-policy" className="underline underline-offset-4">Privacy Policy</a>.
       </p>
 
       <div aria-live="polite" className="mt-4 min-h-6 text-sm">
         {status === "success" && (
-          <p className="font-medium">You’re on the list. We’ll see you at launch.</p>
+          <p className="font-medium">Thanks — you’re on the list. We’ll be in touch when early access opens.</p>
         )}
         {status === "duplicate" && (
           <p className="font-medium">That email is already on the list. You’re all set.</p>
