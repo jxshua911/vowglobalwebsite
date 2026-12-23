@@ -126,7 +126,7 @@ function AccountDeletionPage() {
         data !== null &&
         !Array.isArray(data) &&
         "status" in data &&
-        (data.status === "restored" || data.status === "active");
+        (data["status"] === "restored" || data["status"] === "active");
 
       if (restoredStatus) {
         setStatus("cancelled");
