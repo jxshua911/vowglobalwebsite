@@ -8,7 +8,7 @@ export const site = {
   supportEmail: "support@vowglobal.online",
   copyrightName: "VOW",
   policy: { effectiveDate: "24 December 2026", lastUpdated: "24 December 2026" },
-  legalNotice: "This information is not legal advice. VOW should obtain qualified legal review of these documents before public launch and as its services or legal obligations change.",
+  legalNotice: "This page provides general information about VOW’s current terms and practices. It does not constitute legal advice.",
 } as const;
 
 export const navLinks = [
