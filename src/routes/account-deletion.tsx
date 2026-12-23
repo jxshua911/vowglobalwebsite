@@ -43,7 +43,7 @@ function AccountDeletionPage() {
         .then(({ data }) => {
           if (!active) return;
           setSession(data.session);
-          if (data.session?.user?.email) setEmail(data.session.user.email);
+          if (data.session?.user?.email) setEmail(data.session.user.email ?? "");
         })
         .catch((sessionError) => {
           console.error("[VOW website] Account session error:", sessionError);
@@ -53,7 +53,7 @@ function AccountDeletionPage() {
       const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
         if (!active) return;
         setSession(next);
-        if (next?.user?.email) setEmail(next.user.email);
+        if (next?.user?.email) setEmail(next.user.email ?? "");
       });
       subscription = listener.subscription;
     } catch (sessionError) {
@@ -121,7 +121,14 @@ function AccountDeletionPage() {
         setError("We couldn't cancel the deletion request right now. Please try again.");
         return;
       }
-      if (data?.status === "restored" || data?.status === "active") {
+      const restoredStatus =
+        typeof data === "object" &&
+        data !== null &&
+        !Array.isArray(data) &&
+        "status" in data &&
+        (data.status === "restored" || data.status === "active");
+
+      if (restoredStatus) {
         setStatus("cancelled");
       } else {
         setStatus("error");
