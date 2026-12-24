@@ -28,7 +28,7 @@ describe("website analytics consent", () => {
     const cookieBanner = await Bun.file("src/components/site/CookieConsent.tsx").text();
 
     expect(analytics).toContain("window.addEventListener(COOKIE_CONSENT_EVENT, syncConsent)");
-    expect(analytics).toContain("browser[disabledKey] = !accepted");
+    expect(analytics).toContain("trackingFlags[disabledKey] = !accepted");
     expect(analytics).toContain('analytics_storage: "denied"');
     expect(analytics).toContain('analytics_storage: "granted"');
     expect(cookieBanner).toContain("window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT");
