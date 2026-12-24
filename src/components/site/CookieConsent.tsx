@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
+import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY, type CookieConsentChoice } from "@/lib/cookie-consent";
 
-type Choice = "accepted" | "necessary";
-
-const KEY = "vow-cookie-consent-v2";
+type Choice = CookieConsentChoice;
 
 function setConsent(value: Choice) {
-  localStorage.setItem(KEY, value);
-  document.cookie = `vow_cookie_consent_v2=${value}; Max-Age=31536000; Path=/; SameSite=Lax`;
+  localStorage.setItem(COOKIE_CONSENT_KEY, value);
+  document.cookie = `vow_cookie_consent_v2=${value}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
+  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: value }));
 }
 
 export function CookieConsent() {
@@ -15,7 +15,7 @@ export function CookieConsent() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
   useEffect(() => {
-    const value = localStorage.getItem(KEY);
+    const value = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (value === "accepted" || value === "necessary") {
       setChoice(value);
       setAnalyticsEnabled(value === "accepted");
