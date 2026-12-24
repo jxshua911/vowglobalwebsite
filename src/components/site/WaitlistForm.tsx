@@ -77,7 +77,7 @@ export function WaitlistForm() {
           className="absolute -left-[9999px] h-px w-px opacity-0"
         />
         <button type="submit" disabled={status === "loading"} className="vow-btn-primary min-h-12 px-6 disabled:cursor-wait disabled:opacity-50">
-          {status === "loading" ? "Sending..." : "Request an invitation"}
+          {status === "loading" ? "Sending..." : "Join the waitlist"}
           <span aria-hidden>→</span>
         </button>
         </div>
