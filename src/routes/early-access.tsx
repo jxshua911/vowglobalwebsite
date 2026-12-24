@@ -19,10 +19,10 @@ function EarlyAccessPage() {
           <p className="vow-label">VOW / Early Access</p>
           <h1 className="mt-4 max-w-5xl text-5xl leading-[.96] sm:text-7xl">There’s something you’ve been wanting to start.</h1>
           <p className="mt-7 max-w-2xl text-lg leading-7 text-vow-muted">
-            You do not need every step figured out before you begin. VOW helps turn a goal that matters into a practical plan you can work through. Leave your email below and we’ll let you know when early access is available.
+            You don’t need every step figured out. Start with what matters to you.
           </p>
           <a href="#waitlist" className="vow-btn-primary mt-8">
-            Get early access <span aria-hidden="true">↓</span>
+            Join the waitlist <span aria-hidden="true">↓</span>
           </a>
         </div>
       </header>
@@ -37,7 +37,7 @@ function EarlyAccessPage() {
               <h2 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5.8rem)] leading-[.88] text-vow-ink">A next step, when you’re ready.</h2>
             </div>
             <p className="max-w-xl leading-[1.8] text-vow-ink/70 lg:col-span-5 lg:pb-1">
-              VOW helps you shape a goal into practical steps, give those steps a place in your week and review your progress as you go.
+              VOW gives your goal structure, without asking you to have everything figured out today.
             </p>
           </div>
         </div>
@@ -82,8 +82,8 @@ function EarlyAccessPage() {
             </div>
           </div>
           <div className="mt-12 flex flex-col gap-5 border-t border-vow-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-sm leading-7 text-vow-muted">You can start with one thing that matters to you. The rest can become clearer along the way.</p>
-            <a href="#waitlist" className="vow-btn-primary">Request early access <span aria-hidden="true">→</span></a>
+            <p className="max-w-xl text-sm leading-7 text-vow-muted">Your next step can be simple.</p>
+            <a href="#waitlist" className="vow-btn-primary">Join the waitlist <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
