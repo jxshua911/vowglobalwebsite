@@ -4,7 +4,6 @@ import { COOKIE_CONSENT_EVENT, hasAnalyticsConsent } from "@/lib/cookie-consent"
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[][];
   gtag?: (...args: unknown[]) => void;
-  [key: `ga-disable-${string}`]: boolean | undefined;
 };
 
 const DENIED_CONSENT = {
@@ -19,12 +18,13 @@ export function Analytics() {
     const id = (import.meta.env["VITE_ANALYTICS_ID"] as string | undefined)?.trim();
     if (!id) return;
 
-    const browser = window as AnalyticsWindow;
+    const browser = window as unknown as AnalyticsWindow;
+    const trackingFlags = window as unknown as Record<string, boolean | undefined>;
     const disabledKey = `ga-disable-${id}`;
 
     const syncConsent = () => {
       const accepted = hasAnalyticsConsent(document.cookie);
-      browser[disabledKey] = !accepted;
+      trackingFlags[disabledKey] = !accepted;
 
       if (!accepted) {
         browser.gtag?.("consent", "update", DENIED_CONSENT);
@@ -49,7 +49,7 @@ export function Analytics() {
       const script = document.createElement("script");
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
-      script.dataset.vowAnalytics = "true";
+      script.dataset['vowAnalytics'] = "true";
       document.head.appendChild(script);
     };
 
