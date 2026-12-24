@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { privacySections } from "../src/content/privacy";
-import { termsSections } from "../src/content/terms";
+import { termsIntro, termsSections } from "../src/content/terms";
 import { eulaSections } from "../src/content/eula";
 import { copyrightSections } from "../src/content/copyright";
 import { site } from "../src/content/site";
@@ -44,11 +44,25 @@ describe("VOW public legal content", () => {
     expect(privacy).toContain("permanent-purge process");
   });
 
-  test("Terms reflect optional integrations, notifications and the deletion grace period", () => {
-    expect(terms).toContain("Google Calendar");
-    expect(terms).toContain("Strava");
-    expect(terms).toContain("remote-push registrations");
-    expect(terms).toContain("14-day grace period");
+  test("Terms of Use remain unchanged from the existing version", () => {
+    expect(termsIntro).toContain("These Terms of Use and End User Licence Agreement");
+    expect(termsSections.map((section) => section.heading)).toEqual([
+      "1. Licence to Use VOW",
+      "2. Eligibility and Accounts",
+      "3. Acceptable Use",
+      "4. Your Content",
+      "5. Subscriptions and Purchases",
+      "6. AI-Assisted Features",
+      "7. Health and Fitness Disclaimer",
+      "8. Third-Party Services",
+      "9. Intellectual Property",
+      "10. Termination",
+      "11. Disclaimers",
+      "12. Limitation of Liability",
+      "13. Changes to These Terms",
+      "14. Location and Timezone",
+      "15. Contact",
+    ]);
   });
 
   test("EULA is a separate application licence with its own sections", () => {
