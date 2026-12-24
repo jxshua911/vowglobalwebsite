@@ -7,15 +7,15 @@ export const Route = createFileRoute("/")({
   head: () => pageHead({
     path: "/",
     title: "VOW | Personalised goal planning",
-    description: "Make space for what matters to you. VOW is a goal-planning app that turns what you want to achieve into a personalised, step-by-step plan — so you know what to do, how to do it, and what comes next.",
+    description: "Make space for what matters to you. VOW turns what matters to you into a personalised plan, so your next step is easier to see.",
   }),
   component: Home,
 });
 
 const steps = [
-  ["01", "Start with what matters", "Begin with something you would like to work towards. It can be a big ambition or a small change."],
-  ["02", "See a way forward", "VOW turns that goal into a personalised sequence of practical steps and milestones, helping you see what could come next."],
-  ["03", "Make room for progress", "Bring planned steps into your routine, keep track as you go and review what is working. When life shifts, your next step can shift too."],
+  ["01", "Start with what matters", "Choose something you want to work towards, big or small."],
+  ["02", "See a way forward", "Break it into practical steps and milestones you can follow."],
+  ["03", "Make room for progress", "Plan sessions, track your progress and adjust when life changes."],
 ];
 
 function ProductVisual() {
@@ -57,7 +57,7 @@ function Home() {
                 VOW is a goal-planning app that turns what you want to achieve into a personalised, step-by-step plan — so you know what to do, how to do it, and what comes next.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-6">
-                <a href="/early-access" className="vow-btn-primary">Get early access <span aria-hidden>→</span></a>
+                <a href="/early-access" className="vow-btn-primary">Join the waitlist <span aria-hidden>→</span></a>
               </div>
               <p className="mt-5 text-xs uppercase tracking-[0.16em] text-vow-muted">Coming Soon</p>
             </div>
@@ -73,8 +73,7 @@ function Home() {
             <h2 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.7rem)] leading-[.92]">Sometimes the hardest part is knowing where to begin.</h2>
           </div>
           <div className="lg:col-span-7 lg:pl-10">
-            <p className="max-w-[58ch] text-xl leading-[1.65]">You can care deeply about something and still feel unsure how to start. Life gets busy, plans change, and the distance between an idea and a first step can feel bigger than it is. VOW helps make that next step easier to see.</p>
-            <p className="mt-6 max-w-[60ch] leading-[1.8] text-vow-muted">Start with what you want to achieve. VOW helps break it into manageable steps, organise those steps into sessions, and keep track of your progress. When real life changes the plan, review what happened and adjust your next step.</p>
+            <p className="max-w-[58ch] text-xl leading-[1.65]">You can care deeply about something and still feel unsure how to start. VOW helps turn what matters to you into a clear next step.</p>
           </div>
         </div>
 
@@ -96,7 +95,7 @@ function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="vow-label">What VOW puts together</p>
             <h2 className="mt-5 text-[clamp(2.5rem,5vw,4.5rem)] leading-[.92]">One goal. A clear plan. Work you can track.</h2>
-            <p className="mx-auto mt-6 max-w-[58ch] leading-[1.8] text-vow-muted">Keep the important parts of your goal in view: what you are working towards, what comes next and how things are progressing.</p>
+            <p className="mx-auto mt-6 max-w-[58ch] leading-[1.8] text-vow-muted">See what you are working towards, what comes next and how your progress is changing.</p>
           </div>
 
           <div className="mt-14 grid gap-px border border-vow-border bg-vow-border sm:grid-cols-2">
@@ -124,7 +123,7 @@ function Home() {
             </div>
             <div className="lg:col-span-4">
               <p className="leading-[1.8] text-vow-ink/70">VOW brings your goal, planned steps, sessions and progress into one place. When your routine changes, you can review what happened and decide what comes next.</p>
-              <div className="mt-8"><a href="/early-access" className="vow-arrow-light">Get early access <span aria-hidden>→</span></a></div>
+              <div className="mt-8"><a href="/early-access" className="vow-arrow-light">Join the waitlist <span aria-hidden>→</span></a></div>
             </div>
           </div>
         </div>
