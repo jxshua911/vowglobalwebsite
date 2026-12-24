@@ -70,7 +70,7 @@ function Home() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <p className="vow-label">The VOW system</p>
-            <h2 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.7rem)] leading-[.92]">Sometimes the hardest part is knowing where to begin.</h2>
+            <h2 className="mt-5 max-w-xl text-[clamp(2.6rem,5vw,4.7rem)] leading-[.92]">A clearer way forward.</h2>
           </div>
           <div className="lg:col-span-7 lg:pl-10">
             <p className="max-w-[58ch] text-xl leading-[1.65]">You can care deeply about something and still feel unsure how to start. VOW helps turn what matters to you into a clear next step.</p>
