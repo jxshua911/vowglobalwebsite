@@ -1,146 +1,124 @@
 import { site } from "./site";
 import { p, ul, type LegalSection } from "./legal-types";
 
-export const termsIntro =
-  "These Terms govern access to the VOW website, early-access programme and VOW application. VOW is operated by " + site.operator + " as the VOW service operator. By using the service or creating an account, you agree to these Terms, subject to any rights that cannot be limited by law.";
+export const termsIntro = `These Terms of Use and End User Licence Agreement ("Terms") govern your use of the VOW application and related services. VOW is owned by ${site.operator} ("VOW", "we", "us"). By creating an account or using VOW, you agree to these Terms.`;
 
 export const termsSections: LegalSection[] = [
   {
-    id: "about-the-service",
-    heading: "1. About VOW",
+    id: "licence",
+    heading: "1. Licence to Use VOW",
     blocks: [
-      p("VOW is a goal-planning application that helps users turn goals into personalised plans, scheduled sessions, milestones and progress reviews. Features may change as VOW is developed. Availability, supported platforms and integrations may differ by release."),
-      p("Submitting an email to the early-access list is a request for launch and availability updates. It does not create an app account, guarantee access on a particular date or create a paid subscription."),
+      p("Subject to these Terms, VOW grants you a limited, personal, non-exclusive, non-transferable and revocable licence to install and use the VOW app on a device you own or control, for your own personal, non-commercial purposes."),
+      p("You may not copy, modify, distribute, sell, lease, reverse engineer or attempt to extract the source code of VOW, except where applicable law expressly permits."),
     ],
   },
   {
     id: "eligibility-and-accounts",
     heading: "2. Eligibility and Accounts",
     blocks: [
-      p("You must meet the age requirements imposed by applicable law and the platform through which you access VOW. Where parent or guardian permission is required, that requirement applies. Do not use VOW if you are not legally permitted to do so."),
-      p("You are responsible for providing accurate account information, keeping your sign-in details secure and activity carried out through your account. Contact Support promptly if you believe your account has been accessed without your permission."),
+      p("You must meet the minimum age required by applicable law and by the platform you download VOW from. Where a parent or guardian authorisation is legally required, that requirement applies. You are responsible for maintaining the security of your account credentials and for activity that occurs under your account."),
+      p("Please provide accurate information and keep it up to date. VOW may suspend or close accounts that violate these Terms."),
     ],
   },
   {
-    id: "licence",
-    heading: "3. Licence to Use VOW",
+    id: "acceptable-use",
+    heading: "3. Acceptable Use",
     blocks: [
-      p("Subject to these Terms, VOW grants you a limited, personal, non-exclusive, non-transferable and revocable licence to install and use the application on a device you own or control for your own lawful, non-commercial purposes."),
-      p("You may not copy, modify, distribute, sell, lease, reverse engineer or attempt to extract the source code of VOW, except to the extent applicable law expressly permits."),
+      p("You agree not to:"),
+      ul([
+        "Use VOW for any unlawful purpose or in breach of applicable laws.",
+        "Attempt to gain unauthorised access to VOW, other accounts, or connected systems.",
+        "Interfere with the operation or security of the service, including through automated abuse or excessive use of AI features.",
+        "Upload content that is unlawful, harmful, infringing, or that you do not have the right to share.",
+        "Misrepresent your identity or affiliation.",
+      ]),
     ],
   },
   {
     id: "your-content",
     heading: "4. Your Content",
     blocks: [
-      p("You retain ownership of goals, plans, journal entries, reviews, reference links and other material you submit or create in VOW (Your Content). You grant VOW a limited licence to host, store, process, reproduce and display Your Content only as needed to operate, secure and provide the features you use, including AI-assisted planning you request."),
-      p("You are responsible for Your Content and must have the rights needed to submit it. Do not upload or share material that is unlawful, infringes another person's rights, or contains information you do not have permission to provide."),
+      p("You retain ownership of the goals, plans, journal entries and other content you create in VOW (\"Your Content\"). You grant VOW a limited licence to host, process and display Your Content solely as needed to provide, secure and improve the service, including AI-assisted features you choose to use."),
+      p("You are responsible for Your Content and for ensuring you have the rights to enter it into VOW."),
     ],
   },
   {
-    id: "acceptable-use",
-    heading: "5. Acceptable Use",
+    id: "subscriptions-and-purchases",
+    heading: "5. Subscriptions and Purchases",
     blocks: [
-      p("You agree not to:"),
-      ul([
-        "Use VOW for an unlawful purpose or in breach of applicable law.",
-        "Attempt to access another user's account, data or connected systems without authorisation.",
-        "Interfere with VOW's security, availability or normal operation.",
-        "Submit malicious code, automated abuse, spam or misleading information.",
-        "Use the service to infringe intellectual-property, privacy or other rights.",
-        "Attempt to bypass usage limits, access controls or payment requirements.",
-      ]),
+      p("Some VOW features may require a paid subscription (\"Premium\"). Subscriptions are purchased and billed through the applicable distribution platform, such as Google Play, and are subject to that platform's terms, pricing, renewal and refund rules."),
+      p("Subscriptions may renew automatically unless cancelled through the platform's subscription settings before the end of the current period. VOW does not process payment-card details directly."),
     ],
   },
   {
     id: "ai-assisted-features",
     heading: "6. AI-Assisted Features",
     blocks: [
-      p("VOW may use third-party AI services to generate or revise plans, ask clarifying questions and provide planning suggestions when you request those features. AI outputs can be inaccurate, incomplete or unsuitable for your circumstances. Review the result before relying on it."),
-      p("AI output is for general planning and productivity support. It is not medical, mental-health, legal, financial, educational or other professional advice, and it does not guarantee that you will achieve a goal."),
+      p("VOW may generate plans, suggestions and summaries using AI. AI output can be inaccurate or incomplete. You are responsible for reviewing and deciding whether to act on any AI-generated content."),
+      p("AI output is provided for planning and productivity support only and is not professional medical, financial, legal or other regulated advice."),
     ],
   },
   {
     id: "health-and-fitness",
-    heading: "7. Health, Fitness and Other Personal Goals",
+    heading: "7. Health and Fitness Disclaimer",
     blocks: [
-      p("You are responsible for deciding whether a goal or suggested activity is appropriate for you. VOW is not a medical service, coach, therapist or emergency service. For questions involving health, safety or professional decisions, seek advice from an appropriately qualified person."),
-    ],
-  },
-  {
-    id: "connected-services",
-    heading: "8. Connected Services and Notifications",
-    blocks: [
-      p("Google Calendar and Strava connections are optional and require authorisation through the relevant provider. Their availability and behaviour depend on the provider's systems, granted permissions and terms. You can disconnect supported integrations through VOW or revoke permission through the provider."),
-      p("Reminders may use local device notifications and, where enabled and configured, remote push notifications. You control whether to grant notification permissions and can change them in device settings."),
-    ],
-  },
-  {
-    id: "subscriptions",
-    heading: "9. Subscriptions and Purchases",
-    blocks: [
-      p("Some features may be offered through a paid subscription or purchase. Depending on the purchase flow, payment and subscription management may be handled by Google Play or Stripe. The applicable provider's pricing, renewal, cancellation and refund terms also apply."),
-      p("VOW may receive purchase references and subscription or entitlement status needed to provide access. VOW does not intentionally store full payment-card numbers. Cancel subscriptions through the payment provider or platform that manages the purchase."),
-    ],
-  },
-  {
-    id: "availability",
-    heading: "10. Changes and Availability",
-    blocks: [
-      p("VOW may add, change, suspend or discontinue features to maintain or improve the service, address security issues or respond to provider changes. We will take reasonable steps to communicate material changes where appropriate, but do not guarantee uninterrupted or error-free availability."),
+      p("VOW is not a medical or fitness professional service. Any exercise or training goals you track in VOW are your own responsibility. Consult a qualified professional before starting or changing an exercise programme."),
     ],
   },
   {
     id: "third-party-services",
-    heading: "11. Third-Party Services",
+    heading: "8. Third-Party Services",
     blocks: [
-      p("VOW relies on third-party services for hosting, authentication, storage, AI processing, notifications, analytics where enabled, integrations and payments. Those services are controlled by their respective providers and may be subject to separate terms, privacy policies, outages or changes."),
+      p("VOW can optionally connect to third-party services such as Google Calendar and Strava. Your use of those services is governed by their own terms and privacy policies. VOW is not responsible for third-party services, their availability, or changes they make."),
     ],
   },
   {
     id: "intellectual-property",
-    heading: "12. Intellectual Property",
+    heading: "9. Intellectual Property",
     blocks: [
-      p("The VOW name, branding, software, interface, website design and VOW-created materials are owned by " + site.operator + " or used with permission, and are protected by applicable intellectual-property laws. Except for the limited licence above, no ownership rights are transferred to you."),
+      p(`VOW, including its software, design, branding, text and graphics, is owned by ${site.operator} and protected by applicable intellectual property laws. Except for the licence granted above, no rights are granted to you.`),
     ],
   },
   {
-    id: "account-deletion-and-termination",
-    heading: "13. Account Deletion and Termination",
+    id: "termination",
+    heading: "10. Termination",
     blocks: [
-      p("You may stop using VOW at any time and request account deletion through the app or the online account-deletion page. Account deletion begins with a 14-day grace period during which the request can be cancelled. When the request is accepted, optional Google Calendar and Strava connection records and remote-push registrations are removed and the server-side reminder preference is disabled. If you restore your account during the grace period, you may need to reconnect those services and enable reminders again."),
-      p("After the grace period, the account is queued for permanent deletion under the process described in the Privacy Policy. VOW may restrict or suspend access where reasonably necessary to protect users, the service or connected systems, or where you materially breach these Terms. Third-party records and legally required records may remain subject to the providers' or applicable retention rules."),
+      p("You may stop using VOW at any time and may delete your account through the app where available. VOW may suspend or terminate access if you breach these Terms or where reasonably necessary to protect the service or other users. Sections that by their nature should survive termination will survive."),
     ],
   },
   {
     id: "disclaimers",
-    heading: "14. Disclaimers",
+    heading: "11. Disclaimers",
     blocks: [
-      p("To the fullest extent permitted by applicable law, VOW is provided on an “as is” and “as available” basis without warranties that cannot be disclaimed by law. VOW does not warrant that the service will be uninterrupted, error-free, secure in every circumstance, or suitable for every user’s needs."),
-      p("VOW does not promise any particular result, outcome or level of progress. You remain responsible for your goals, decisions and actions."),
+      p("VOW is provided on an \"as is\" and \"as available\" basis. To the fullest extent permitted by law, VOW disclaims all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement. VOW does not guarantee that the service will be uninterrupted, error-free or that you will achieve any particular goal or result."),
     ],
   },
   {
     id: "limitation-of-liability",
-    heading: "15. Limitation of Liability",
+    heading: "12. Limitation of Liability",
     blocks: [
-      p("To the fullest extent permitted by applicable law, VOW and its operator will not be liable for indirect, incidental, special, consequential or punitive loss arising from use of the service, or for loss of profits, goodwill or data. Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited."),
+      p("To the fullest extent permitted by applicable law, VOW and its operator will not be liable for any indirect, incidental, special, consequential or punitive damages, or for loss of data, profits or goodwill, arising out of or related to your use of VOW. Nothing in these Terms limits liability that cannot be limited under applicable law."),
     ],
   },
   {
     id: "changes-to-terms",
-    heading: "16. Changes to These Terms",
+    heading: "13. Changes to These Terms",
     blocks: [
-      p("VOW may update these Terms as the service changes or legal requirements develop. The last-updated date will be revised when an updated version is published. Continued use after an update takes effect means you accept the revised Terms to the extent permitted by law."),
+      p("VOW may update these Terms from time to time. The last-updated date will be revised when material changes are made. Where appropriate, VOW may ask you to review and accept a new version before continuing to use the service."),
     ],
   },
   {
+    id: "location-and-timezone",
+    heading: "14. Location and Timezone",
+    blocks: [p("VOW may use your device timezone to keep schedules and reminders aligned with local time. If you enable a location feature and grant permission, VOW may use device location to determine a user-facing city and country. You can deny location permission where the feature is optional, in which case an appropriate manual or timezone-based fallback may be used.")],
+  },
+  {
     id: "contact",
-    heading: "17. Contact",
+    heading: "15. Contact",
     blocks: [
       ul([
-        "General enquiries: " + site.contactEmail,
-        "Product and account support: " + site.supportEmail,
+        `Support: ${site.supportEmail}`,
+        `Privacy: ${site.privacyEmail}`,
       ]),
     ],
   },
