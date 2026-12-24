@@ -61,7 +61,7 @@ export function Waitlist() {
             Be among the first to try VOW.
           </h2>
           <p className="mx-auto mt-6 max-w-[52ch] leading-[1.8] text-vow-muted">
-            Leave your email and we’ll let you know when early access is available, along with occasional updates from VOW.
+            Get updates on VOW’s progress and hear when early access opens.
           </p>
 
           <form
@@ -93,7 +93,7 @@ export function Waitlist() {
               disabled={status === "loading"}
               className="vow-btn-primary whitespace-nowrap disabled:opacity-50"
             >
-              {status === "loading" ? "Sending..." : "Request an invitation"}
+              {status === "loading" ? "Sending..." : "Join the waitlist"}
             </button>
           </form>
 
