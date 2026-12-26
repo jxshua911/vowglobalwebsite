@@ -150,7 +150,7 @@ async function sendWaitlistConfirmation(row: WaitlistRecord): Promise<WaitlistDe
       headers: {
         Authorization: `Bearer ${resendKey}`,
         "Content-Type": "application/json",
-        "Idempotency-Key": `vow-waitlist-confirmation-${row.id}`,
+        "Idempotency-Key": `vow-waitlist-confirmation-v2-${row.id}`,
       },
       body: JSON.stringify({
         from: "VOW Team <hello@vowglobal.online>",
