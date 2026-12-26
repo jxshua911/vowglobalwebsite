@@ -3,11 +3,12 @@ export const site = {
   tagline: "Turn goals into plans, sessions and follow-through.",
   operator: "Joshua Nathan Kasanga",
   launchStatus: "Coming Soon",
-  privacyEmail: "support@vowglobal.online",
+  contactEmail: "vowglobalapp@gmail.com",
+  privacyEmail: "vowglobalapp@gmail.com",
   supportEmail: "support@vowglobal.online",
   copyrightName: "VOW",
-  policy: { effectiveDate: "25 September 2026", lastUpdated: "25 September 2026" },
-  legalNotice: "This document is product documentation and should receive qualified legal review before public launch. It is not legal advice.",
+  policy: { effectiveDate: "24 December 2026", lastUpdated: "24 December 2026" },
+  legalNotice: "This page provides general information about VOW’s current terms and practices. It does not constitute legal advice.",
 } as const;
 
 export const navLinks = [

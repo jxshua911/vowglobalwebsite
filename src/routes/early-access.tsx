@@ -5,8 +5,8 @@ import { Waitlist } from "@/components/site/Waitlist";
 export const Route = createFileRoute("/early-access")({
   head: () => pageHead({
     path: "/early-access",
-    title: "Early access | VOW",
-    description: "Join the VOW waitlist to receive a launch announcement and updates about the app for goal planning, scheduled sessions and progress tracking.",
+    title: "Get early access to VOW",
+    description: "Be among the first to try VOW, a goal-planning app that turns what matters to you into practical next steps.",
   }),
   component: EarlyAccessPage,
 });
@@ -17,10 +17,13 @@ function EarlyAccessPage() {
       <header className="border-b border-vow-border vow-surface-grey">
         <div className="container-site py-20 sm:py-24">
           <p className="vow-label">VOW / Early Access</p>
-          <h1 className="mt-4 max-w-5xl text-5xl leading-none sm:text-7xl">Get early access.</h1>
+          <h1 className="mt-4 max-w-5xl text-5xl leading-[.96] sm:text-7xl">There’s something you’ve been wanting to start.</h1>
           <p className="mt-7 max-w-2xl text-lg leading-7 text-vow-muted">
-            VOW is coming soon. Join the launch list to hear when it goes live and be among the first to get access.
+            You don’t need every step figured out. Start with what matters to you.
           </p>
+          <a href="#waitlist" className="vow-btn-primary mt-8">
+            Join the waitlist <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </header>
 
@@ -30,15 +33,61 @@ function EarlyAccessPage() {
         <div className="container-site py-16 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="vow-label !text-vow-ink">Make your VOW.</p>
-              <h2 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5.8rem)] leading-[.88] text-vow-ink">Be there from day one.</h2>
+              <p className="vow-label !text-vow-ink">A little more clarity for what matters.</p>
+              <h2 className="mt-5 max-w-4xl text-[clamp(2.8rem,6vw,5.8rem)] leading-[.88] text-vow-ink">A next step, when you’re ready.</h2>
             </div>
             <p className="max-w-xl leading-[1.8] text-vow-ink/70 lg:col-span-5 lg:pb-1">
-              VOW is built around structured planning, scheduled sessions and honest progress reviews. The launch list is the first step.
+              VOW gives your goal structure, without asking you to have everything figured out today.
             </p>
           </div>
         </div>
       </section>
+      <section className="border-t border-vow-border bg-vow-bg">
+        <div className="container-site py-16 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+            <div>
+              <p className="vow-label">A few questions</p>
+              <h2 className="mt-4 max-w-md text-[clamp(2.5rem,5vw,4.5rem)] leading-[.94]">Before you join.</h2>
+              <p className="mt-5 max-w-sm leading-7 text-vow-muted">A little more about VOW and how early access works.</p>
+            </div>
+            <div className="divide-y divide-vow-border border-y border-vow-border">
+              <details className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  What is VOW?
+                  <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is a goal-planning app. It turns what you want to achieve into a personalised, step-by-step plan, so you can see what to do, how to approach it and what comes next.</p>
+              </details>
+              <details className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  What kinds of goals can I work on?
+                  <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">That depends on what matters to you. Your goal might relate to study, sport, a creative project, business or personal growth. VOW is designed to help you plan around your own direction.</p>
+              </details>
+              <details className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  Is VOW available now?
+                  <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">VOW is preparing for launch. Leave your email above and we’ll let you know when early access opens.</p>
+              </details>
+              <details className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                  What happens when I join the waitlist?
+                  <span aria-hidden="true" className="text-2xl text-vow-muted transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-4 max-w-2xl leading-7 text-vow-muted">Your email is added to our launch list so we can contact you about VOW’s availability and early-access updates. It does not create a VOW app account.</p>
+              </details>
+            </div>
+          </div>
+          <div className="mt-12 flex flex-col gap-5 border-t border-vow-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-sm leading-7 text-vow-muted">Your next step can be simple.</p>
+            <a href="#waitlist" className="vow-btn-primary">Join the waitlist <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
     </>
   );
 }

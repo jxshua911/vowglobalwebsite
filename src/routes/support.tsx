@@ -40,6 +40,7 @@ function SupportPage() {
         headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "contact",
+          channel: "support",
           name: String(data.get("name") || ""),
           email: String(data.get("email") || ""),
           subject: String(data.get("reason") || "General support"),
@@ -93,6 +94,17 @@ function SupportPage() {
           </div>
         </div>
       </header>
+
+      <section className="border-b border-vow-border bg-vow-bg">
+        <div className="container-site flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm leading-7 text-vow-muted">
+            Looking to discuss a collaboration, share general feedback or make a business enquiry instead?
+          </p>
+          <a href="/contact" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+            Visit Contact <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
 
       <main id="contact" className="vow-section-grey scroll-mt-24 py-14 sm:py-20 lg:py-24">
         <div className="container-site grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-12">

@@ -6,7 +6,7 @@ export const Route = createFileRoute("/legal")({
   head: () => pageHead({
     path: "/legal",
     title: "VOW - Legal",
-    description: "VOW's Privacy Policy, Terms of Service, EULA and Copyright / DMCA information.",
+    description: "VOW's Privacy Policy, Terms of Service, End User Licence Agreement and copyright information.",
   }),
   component: LegalIndex,
 });
@@ -15,7 +15,7 @@ const documents = [
   { title: "Privacy Policy", description: "How VOW handles account, planning, integration, analytics and other personal information.", to: "/privacy-policy" },
   { title: "Terms of Service", description: "The rules and conditions governing use of VOW, subscriptions, content, AI-assisted features and connected services.", to: "/terms-and-services" },
   { title: "End User Licence Agreement", description: "The licence governing installation and personal use of the VOW application.", to: "/eula" },
-  { title: "Copyright / DMCA", description: "Ownership, permitted use and the process for reporting suspected copyright infringement.", to: "/copyright" },
+  { title: "Copyright and intellectual property", description: "Ownership, permitted use and how to report an intellectual-property concern.", to: "/copyright" },
   { title: "Account deletion", description: "Request account deletion online or from the VOW app, with a 14-day grace period.", to: "/account-deletion" },
   { title: "Support", description: "Get help with VOW, report a bug, send feedback or contact the team.", to: "/support" },
 ] as const;
