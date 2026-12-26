@@ -79,13 +79,13 @@ type WaitlistRecord = {
   id: string;
   email: string;
   created_at: string;
-  email_status: "pending" | "sending" | "accepted" | "failed";
+  email_status: "pending" | "sending" | "accepted" | "failed" | "skipped";
   email_attempts: number;
   email_last_attempt_at: string | null;
 };
 
 type WaitlistDelivery = {
-  email_status: "pending" | "sending" | "accepted" | "failed";
+  email_status: "pending" | "sending" | "accepted" | "failed" | "skipped";
   accepted: boolean;
 };
 
@@ -97,6 +97,7 @@ async function sendWaitlistConfirmation(row: WaitlistRecord): Promise<WaitlistDe
   const now = Date.now();
 
   if (currentStatus === "accepted") return { email_status: "accepted", accepted: true };
+  if (currentStatus === "skipped") return { email_status: "skipped", accepted: false };
   if (attempts >= 3) return { email_status: "failed", accepted: false };
   if (currentStatus === "sending" && Number.isFinite(lastAttempt) && now - lastAttempt < 10 * 60 * 1000) {
     return { email_status: "sending", accepted: false };
@@ -226,6 +227,18 @@ async function enforceVisitorRateLimit(req: Request, sessionId?: string, limit =
   return true;
 }
 
+function safeSecretMatch(provided: string, expected: string): boolean {
+  if (!provided || !expected) return false;
+  const a = new TextEncoder().encode(provided);
+  const b = new TextEncoder().encode(expected);
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index++) {
+    difference |= (a[index] || 0) ^ (b[index] || 0);
+  }
+  return difference === 0;
+}
+
 function adminEmails() {
   return (Deno.env.get("VOW_WEBSITE_ADMIN_EMAILS") || "vowglobalapp@gmail.com")
     .split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -250,6 +263,40 @@ Deno.serve(async (req) => {
     const action = clean(body?.action, 40);
     if (["message", "messages", "admin_list", "admin_messages", "takeover", "release", "admin_reply", "close"].includes(action)) {
       return json({ error: "The VOW website chat assistant has been discontinued." }, 410);
+    }
+
+    if (action === "waitlist_retry") {
+      const expected = Deno.env.get("VOW_PUSH_INTERNAL_SECRET")?.trim() || "";
+      const provided = req.headers.get("x-vow-internal-secret")?.trim() || "";
+      if (!safeSecretMatch(provided, expected)) return json({ error: "Not authorized." }, 403);
+
+      const db = adminDb();
+      const { data, error } = await db.from("vow_waitlist")
+        .select("id, email, created_at, email_status, email_attempts, email_last_attempt_at")
+        .in("email_status", ["pending", "failed", "sending"])
+        .lt("email_attempts", 3)
+        .order("created_at", { ascending: true })
+        .limit(100);
+      if (error) throw error;
+
+      const now = Date.now();
+      const eligible = (data || []).filter((row) => {
+        const lastAttempt = row.email_last_attempt_at ? Date.parse(row.email_last_attempt_at) : Number.NaN;
+        if (row.email_status === "pending") return true;
+        if (row.email_status === "failed") return !Number.isFinite(lastAttempt) || now - lastAttempt >= 5 * 60 * 1000;
+        if (row.email_status === "sending") return !Number.isFinite(lastAttempt) || now - lastAttempt >= 10 * 60 * 1000;
+        return false;
+      }).slice(0, 25);
+
+      let accepted = 0;
+      let failed = 0;
+      for (const row of eligible) {
+        const result = await sendWaitlistConfirmation(row as WaitlistRecord);
+        if (result.email_status === "accepted") accepted++;
+        else if (result.email_status === "failed") failed++;
+      }
+
+      return json({ ok: true, scanned: data?.length || 0, processed: eligible.length, accepted, failed });
     }
 
     if (action === "waitlist") {
@@ -281,6 +328,8 @@ Deno.serve(async (req) => {
           .insert({
             email,
             source: clean(body?.source, 80) || "website-home",
+            email_status: "pending",
+            email_attempts: 0,
           })
           .select("id, email, created_at, email_status, email_attempts, email_last_attempt_at")
           .single();
