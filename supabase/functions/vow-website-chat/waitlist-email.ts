@@ -29,7 +29,7 @@ export function buildWaitlistConfirmationEmail() {
   const html = `
     <div style="background:#f7f7f5;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#171717">
       <div style="max-width:600px;margin:0 auto;background:#ffffff;padding:36px 32px;border:1px solid #e8e7e3">
-        <p style="font-size:12px;letter-spacing:3px;font-weight:700;margin:0 0 28px">VOW</p>
+        <div style="text-align:center;margin:0 0 28px"><img src="https://raw.githubusercontent.com/jxshua911/vowglobalwebsite/a672916e5acd8dd5d7713498c7cc4136ff986eee/public/vow-wordmark.svg" alt="VOW" width="116" style="display:block;width:116px;max-width:100%;height:auto;margin:0 auto"></div>
         <p style="font-size:16px;line-height:1.7;margin:0 0 18px">Hi there,</p>
         <p style="font-size:16px;line-height:1.7;margin:0 0 18px">Thank you for joining the VOW waitlist! We're glad to have you with us.</p>
         <p style="font-size:15px;line-height:1.8;color:#505050;margin:0 0 18px">VOW is being built to help you turn the things you want to accomplish into clear, manageable steps. Because sometimes, the hardest part isn't having a goal — it's knowing where to begin.</p>
