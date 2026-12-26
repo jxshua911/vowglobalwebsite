@@ -1,6 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.57.4";
 import { normalizeContactEmail } from "./contact-validation.ts";
+import { buildWaitlistConfirmationEmail } from "./waitlist-email.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -29,7 +30,6 @@ function clean(value: unknown, max = 4000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -39,7 +39,7 @@ function escapeHtml(value: string) {
 type ContactChannel = "general" | "support";
 
 async function sendContactNotification(input: { id: string; name: string; email: string; subject: string; message: string; channel: ContactChannel }) {
-  const apiKey = Deno.env.get("RESEND_API_KEY");
+  const apiKey = Deno.env.get("RESEND_API_KEY")?.trim();
   if (!apiKey) return false;
 
   const isGeneral = input.channel === "general";
@@ -69,11 +69,122 @@ async function sendContactNotification(input: { id: string; name: string; email:
   });
 
   if (!response.ok) {
-    const detail = await response.text();
-    console.error(`contact-email-send-failed-${input.channel}`, response.status, detail.slice(0, 500));
+    console.error(`contact-email-send-failed-${input.channel}`, response.status);
     return false;
   }
   return true;
+}
+
+type WaitlistRecord = {
+  id: string;
+  email: string;
+  created_at: string;
+  email_status: "pending" | "sending" | "accepted" | "failed";
+  email_attempts: number;
+  email_last_attempt_at: string | null;
+};
+
+type WaitlistDelivery = {
+  email_status: "pending" | "sending" | "accepted" | "failed";
+  accepted: boolean;
+};
+
+async function sendWaitlistConfirmation(row: WaitlistRecord): Promise<WaitlistDelivery> {
+  const db = adminDb();
+  const currentStatus = row.email_status || "pending";
+  const attempts = Number(row.email_attempts || 0);
+  const lastAttempt = row.email_last_attempt_at ? Date.parse(row.email_last_attempt_at) : Number.NaN;
+  const now = Date.now();
+
+  if (currentStatus === "accepted") return { email_status: "accepted", accepted: true };
+  if (attempts >= 3) return { email_status: "failed", accepted: false };
+  if (currentStatus === "sending" && Number.isFinite(lastAttempt) && now - lastAttempt < 10 * 60 * 1000) {
+    return { email_status: "sending", accepted: false };
+  }
+  if (currentStatus === "failed" && Number.isFinite(lastAttempt) && now - lastAttempt < 5 * 60 * 1000) {
+    return { email_status: "failed", accepted: false };
+  }
+
+  const resendKey = Deno.env.get("RESEND_API_KEY")?.trim();
+  if (!resendKey) {
+    await db.from("vow_waitlist").update({
+      email_status: "failed",
+      email_error: "Resend API key is not configured.",
+    }).eq("id", row.id);
+    console.error("[VOW Waitlist Email] Resend API key is not configured.");
+    return { email_status: "failed", accepted: false };
+  }
+
+  // Compare-and-set claim: only one concurrent request can move this row into sending.
+  const claim = await db.from("vow_waitlist")
+    .update({
+      email_status: "sending",
+      email_attempts: attempts + 1,
+      email_last_attempt_at: new Date(now).toISOString(),
+      email_error: null,
+    })
+    .eq("id", row.id)
+    .eq("email_status", currentStatus)
+    .eq("email_attempts", attempts)
+    .select("id")
+    .maybeSingle();
+
+  if (claim.error || !claim.data) {
+    if (claim.error) console.error("[VOW Waitlist Email] Could not claim email delivery; database code:", claim.error.code || "unknown");
+    return { email_status: "sending", accepted: false };
+  }
+
+  const markFailed = async (reason: string): Promise<WaitlistDelivery> => {
+    const { error } = await db.from("vow_waitlist")
+      .update({ email_status: "failed", email_error: reason })
+      .eq("id", row.id);
+    if (error) console.error("[VOW Waitlist Email] Could not record failed delivery; database code:", error.code || "unknown");
+    return { email_status: "failed", accepted: false };
+  };
+
+  const { subject, text, html } = buildWaitlistConfirmationEmail();
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": `vow-waitlist-confirmation-${row.id}`,
+      },
+      body: JSON.stringify({
+        from: "VOW Team <hello@vowglobal.online>",
+        to: [row.email],
+        reply_to: "hello@vowglobal.online",
+        subject,
+        text,
+        html,
+        tags: [{ name: "category", value: "waitlist-confirmation" }],
+      }),
+    });
+
+    const providerResult = await response.json().catch(() => ({}));
+    const providerMessageId = typeof providerResult?.id === "string" ? providerResult.id.trim() : "";
+    if (!response.ok || !providerMessageId) {
+      console.error("[VOW Waitlist Email] Resend rejected the message; HTTP status:", response.status);
+      return await markFailed(`Resend HTTP ${response.status || "unknown"}`);
+    }
+
+    const acceptedAt = new Date().toISOString();
+    const { error: recordError } = await db.from("vow_waitlist").update({
+      email_status: "accepted",
+      email_provider_message_id: providerMessageId,
+      email_accepted_at: acceptedAt,
+      email_error: null,
+    }).eq("id", row.id);
+
+    if (recordError) {
+      console.error("[VOW Waitlist Email] Provider accepted the message but the status update failed; database code:", recordError.code || "unknown");
+    }
+    return { email_status: "accepted", accepted: true };
+  } catch {
+    console.error("[VOW Waitlist Email] Resend request failed.");
+    return await markFailed("Resend request could not be completed.");
+  }
 }
 
 function clientAddress(req: Request) {
@@ -114,6 +225,7 @@ async function enforceVisitorRateLimit(req: Request, sessionId?: string, limit =
   if (sessionId && !(await consumeRateLimit("session", sessionId, 8))) return false;
   return true;
 }
+
 function adminEmails() {
   return (Deno.env.get("VOW_WEBSITE_ADMIN_EMAILS") || "vowglobalapp@gmail.com")
     .split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
@@ -144,26 +256,62 @@ Deno.serve(async (req) => {
       const email = clean(body?.email, 240).toLowerCase();
       const honeypot = clean(body?.website, 120);
       if (honeypot) return json({ ok: true });
-      if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({ error: "Please enter a valid email address." }, 400);
       }
       if (!(await enforceVisitorRateLimit(req, undefined, 3))) {
         return json({ error: "Too many requests. Please try again in a moment." }, 429);
       }
-      const { data, error } = await adminDb()
-        .from("vow_waitlist")
-        .insert({
-          email,
-          source: clean(body?.source, 80) || "website-home",
-        })
-        .select("id, created_at")
-        .single();
-      if (error) {
-        if (error.code === "23505") return json({ error: "That email is already on the list." }, 409);
-        throw error;
+
+      const db = adminDb();
+      let row: WaitlistRecord | null = null;
+      let duplicate = false;
+
+      const existing = await db.from("vow_waitlist")
+        .select("id, email, created_at, email_status, email_attempts, email_last_attempt_at")
+        .eq("email", email)
+        .maybeSingle();
+      if (existing.error) throw existing.error;
+
+      if (existing.data) {
+        row = existing.data as WaitlistRecord;
+        duplicate = true;
+      } else {
+        const inserted = await db.from("vow_waitlist")
+          .insert({
+            email,
+            source: clean(body?.source, 80) || "website-home",
+          })
+          .select("id, email, created_at, email_status, email_attempts, email_last_attempt_at")
+          .single();
+
+        if (inserted.error?.code === "23505") {
+          const raced = await db.from("vow_waitlist")
+            .select("id, email, created_at, email_status, email_attempts, email_last_attempt_at")
+            .eq("email", email)
+            .maybeSingle();
+          if (raced.error || !raced.data) throw raced.error || new Error("Waitlist registration could not be retrieved.");
+          row = raced.data as WaitlistRecord;
+          duplicate = true;
+        } else if (inserted.error) {
+          throw inserted.error;
+        } else {
+          row = inserted.data as WaitlistRecord;
+        }
       }
-      return json({ ok: true, submission: data });
+
+      if (!row) throw new Error("Waitlist registration could not be retrieved.");
+      const delivery = await sendWaitlistConfirmation(row);
+
+      return json({
+        ok: true,
+        duplicate,
+        submission: { id: row.id, created_at: row.created_at },
+        email_status: delivery.email_status,
+        email_accepted: delivery.accepted,
+      });
     }
+
     if (action === "contact") {
       const name = clean(body?.name, 120);
       const email = normalizeContactEmail(body?.email);
