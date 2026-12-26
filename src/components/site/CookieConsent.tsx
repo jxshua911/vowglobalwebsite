@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
+import { COOKIE_CONSENT_EVENT, COOKIE_CONSENT_KEY, type CookieConsentChoice } from "@/lib/cookie-consent";
 
-type Choice = "accepted" | "necessary";
-
-const KEY = "vow-cookie-consent-v2";
+type Choice = CookieConsentChoice;
 
 function setConsent(value: Choice) {
-  localStorage.setItem(KEY, value);
-  document.cookie = `vow_cookie_consent_v2=${value}; Max-Age=31536000; Path=/; SameSite=Lax`;
+  localStorage.setItem(COOKIE_CONSENT_KEY, value);
+  document.cookie = `vow_cookie_consent_v2=${value}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
+  window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: value }));
 }
 
 export function CookieConsent() {
@@ -15,7 +15,7 @@ export function CookieConsent() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
 
   useEffect(() => {
-    const value = localStorage.getItem(KEY);
+    const value = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (value === "accepted" || value === "necessary") {
       setChoice(value);
       setAnalyticsEnabled(value === "accepted");
@@ -43,8 +43,8 @@ export function CookieConsent() {
             <p className="vow-label">Cookies</p>
             <h2>A small choice about cookies.</h2>
             <p>
-              VOW uses essential cookies to keep the website working. With your permission,
-              analytics cookies help us understand anonymous site usage and improve the experience.
+              VOW uses essential cookies to remember your preferences. With your permission,
+              optional analytics cookies help us understand how the website is used and improve it.
             </p>
           </div>
           <div className="vow-cookie-actions">
@@ -103,7 +103,7 @@ export function CookieConsent() {
                 <span>
                   <span className="block font-semibold">Analytics cookies</span>
                   <span className="mt-1 block text-sm leading-6 text-vow-muted">
-                    Optional, anonymous usage measurement to help improve VOW.
+                    Optional website usage measurement through Google Analytics.
                   </span>
                 </span>
                 <input

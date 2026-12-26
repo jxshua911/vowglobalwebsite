@@ -12,9 +12,9 @@ function ErrorComponent({error,reset}:{error:Error;reset:()=>void}){const router
 
 export const Route=createRootRouteWithContext<{queryClient:QueryClient}>()({
  head:()=>({meta:[
-  {charSet:"utf-8"},{name:"viewport",content:"width=device-width, initial-scale=1"},{title:"VOW"},
+  {charSet:"utf-8"},{name:"viewport",content:"width=device-width, initial-scale=1"},{title:"VOW - Home"},
   {name:"description",content:"Turn goals into plans, sessions and follow-through."},{name:"robots",content:"index,follow"},{name:"author",content:"VOW"},
-  {property:"og:site_name",content:"VOW"},{property:"og:title",content:"VOW"},{property:"og:description",content:"Make your VOW. Keep your VOW."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}
+  {property:"og:site_name",content:"VOW"},{property:"og:title",content:"VOW - Home"},{property:"og:description",content:"Make your VOW. Keep your VOW."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}
  ],links:[{rel:"stylesheet",href:appCss},{rel:"icon",href:"/favicon.ico",type:"image/x-icon"}]}),
  shellComponent:RootShell,component:RootComponent,notFoundComponent:NotFoundComponent,errorComponent:ErrorComponent,
 });

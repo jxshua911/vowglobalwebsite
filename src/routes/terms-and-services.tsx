@@ -8,7 +8,7 @@ export const Route = createFileRoute("/terms-and-services")({
   head: () => pageHead({
     path: "/terms-and-services",
     title: "Terms of Service - VOW | Usage Agreement",
-    description: "Read VOW's terms of service and usage agreement. Understand your rights and responsibilities when using our AI goal planning platform.",
+    description: "Read the terms governing the VOW website, early-access programme, application, AI-assisted planning, integrations and subscriptions.",
   }),
   component: TermsOfServicePage,
 });

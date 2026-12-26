@@ -7,8 +7,8 @@ import { site } from "@/content/site";
 export const Route = createFileRoute("/copyright")({
   head: () => pageHead({
     path: "/copyright",
-    title: "Copyright & DMCA - VOW | Intellectual Property",
-    description: "VOW copyright information and DMCA policy. Learn about our intellectual property rights and how to report copyright concerns.",
+    title: "Copyright and Intellectual Property | VOW",
+    description: "Learn about VOW's intellectual property and how to report a copyright or other rights concern.",
   }),
   component: CopyrightPage,
 });
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/copyright")({
 function CopyrightPage() {
   return (
     <LegalPage
-      eyebrow="VOW / Copyright & DMCA"
+      eyebrow="VOW / Copyright and Intellectual Property"
       title="Copyright, clearly stated."
       intro={copyrightIntro}
       dates={[

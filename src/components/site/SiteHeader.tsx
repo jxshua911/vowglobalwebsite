@@ -1,10 +1,12 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { navLinks } from "@/content/site";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const showContactLink = !["/founder", "/terms", "/terms-and-services"].includes(pathname);
   useEffect(() => { document.documentElement.lang = "en"; }, []);
 
   return (
@@ -19,6 +21,11 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            {showContactLink && (
+              <Link to="/contact" activeOptions={{ exact: true }} className="text-sm font-medium text-vow-ink hover:opacity-60">
+                Contact
+              </Link>
+            )}
           </nav>
           <Link to="/early-access" className="vow-btn-primary !px-4 !py-2 text-xs">Get early access</Link>
         </div>
@@ -36,6 +43,11 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            {showContactLink && (
+              <Link to="/contact" onClick={() => setOpen(false)} className="border-b border-vow-border/70 py-3.5 text-base font-medium">
+                Contact
+              </Link>
+            )}
             <Link to="/early-access" onClick={() => setOpen(false)} className="vow-btn-primary my-3 w-full">Get early access</Link>
           </div>
         </nav>

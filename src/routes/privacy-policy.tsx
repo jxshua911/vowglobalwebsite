@@ -8,7 +8,7 @@ export const Route = createFileRoute("/privacy-policy")({
   head: () => pageHead({
     path: "/privacy-policy",
     title: "Privacy Policy - VOW | How We Protect Your Data",
-    description: "Learn how VOW protects your personal data. Read our complete privacy policy covering data collection, usage, storage, and your rights.",
+    description: "Read how VOW handles website, waitlist and app information, optional integrations, notifications, analytics and privacy requests.",
   }),
   component: PrivacyPolicyPage,
 });

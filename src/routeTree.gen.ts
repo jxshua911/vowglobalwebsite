@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountDeletionRouteImport } from './routes/account-deletion'
 import { Route as CopyrightRouteImport } from './routes/copyright'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EarlyAccessRouteImport } from './routes/early-access'
 import { Route as EulaRouteImport } from './routes/eula'
 import { Route as FounderRouteImport } from './routes/founder'
@@ -36,6 +37,11 @@ const AccountDeletionRoute = AccountDeletionRouteImport.update({
 const CopyrightRoute = CopyrightRouteImport.update({
   id: '/copyright',
   path: '/copyright',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EarlyAccessRoute = EarlyAccessRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
   '/copyright': typeof CopyrightRoute
+  '/contact': typeof ContactRoute
   '/early-access': typeof EarlyAccessRoute
   '/eula': typeof EulaRoute
   '/founder': typeof FounderRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
   '/copyright': typeof CopyrightRoute
+  '/contact': typeof ContactRoute
   '/early-access': typeof EarlyAccessRoute
   '/eula': typeof EulaRoute
   '/founder': typeof FounderRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account-deletion': typeof AccountDeletionRoute
   '/copyright': typeof CopyrightRoute
+  '/contact': typeof ContactRoute
   '/early-access': typeof EarlyAccessRoute
   '/eula': typeof EulaRoute
   '/founder': typeof FounderRoute
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account-deletion'
     | '/copyright'
+    | '/contact'
     | '/early-access'
     | '/eula'
     | '/founder'
@@ -156,6 +166,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account-deletion'
     | '/copyright'
+    | '/contact'
     | '/early-access'
     | '/eula'
     | '/founder'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account-deletion'
     | '/copyright'
+    | '/contact'
     | '/early-access'
     | '/eula'
     | '/founder'
@@ -187,6 +199,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountDeletionRoute: typeof AccountDeletionRoute
   CopyrightRoute: typeof CopyrightRoute
+  ContactRoute: typeof ContactRoute
   EarlyAccessRoute: typeof EarlyAccessRoute
   EulaRoute: typeof EulaRoute
   FounderRoute: typeof FounderRoute
@@ -220,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/copyright'
       fullPath: '/copyright'
       preLoaderRoute: typeof CopyrightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/early-access': {
@@ -299,6 +319,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountDeletionRoute: AccountDeletionRoute,
   CopyrightRoute: CopyrightRoute,
+  ContactRoute: ContactRoute,
   EarlyAccessRoute: EarlyAccessRoute,
   EulaRoute: EulaRoute,
   FounderRoute: FounderRoute,
