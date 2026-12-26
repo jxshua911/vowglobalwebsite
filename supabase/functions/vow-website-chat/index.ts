@@ -38,41 +38,67 @@ function escapeHtml(value: string) {
 
 type ContactChannel = "general" | "support";
 
-async function sendContactNotification(input: { id: string; name: string; email: string; subject: string; message: string; channel: ContactChannel }) {
-  const apiKey = Deno.env.get("RESEND_API_KEY")?.trim();
-  if (!apiKey) return false;
+async function dispatchVowEmail(input: Record<string, unknown>) {
+  const internalSecret = Deno.env.get("VOW_PUSH_INTERNAL_SECRET")?.trim() || "";
+  const supabaseUrl = Deno.env.get("SUPABASE_URL")?.trim() || "";
+  if (!internalSecret || !supabaseUrl) return { accepted: false, status: "not_configured" };
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/vow-email-dispatch`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-vow-internal-secret": internalSecret },
+      body: JSON.stringify({ action: "send", ...input }),
+    });
+    const result = await response.json().catch(() => ({}));
+    return {
+      accepted: response.ok && result?.status === "accepted",
+      status: typeof result?.status === "string" ? result.status : "failed",
+      provider_message_id: typeof result?.provider_message_id === "string" ? result.provider_message_id : null,
+    };
+  } catch {
+    return { accepted: false, status: "request_failed" };
+  }
+}
 
+async function sendContactNotification(input: { id: string; name: string; email: string; subject: string; message: string; channel: ContactChannel }) {
   const isGeneral = input.channel === "general";
-  const recipient = isGeneral
-    ? "vowglobalapp@gmail.com"
-    : "support@vowglobal.online";
-  const sender = isGeneral
-    ? (Deno.env.get("VOW_CONTACT_FROM_EMAIL") || Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW <support@vowglobal.online>")
-    : (Deno.env.get("VOW_SUPPORT_FROM_EMAIL") || "VOW Support <support@vowglobal.online>");
+  const recipient = isGeneral ? "vowglobalapp@gmail.com" : "support@vowglobal.online";
+  const department = isGeneral ? "hello" : "support";
   const label = isGeneral ? "Enquiry" : "Support";
   const safeName = escapeHtml(input.name || "Not provided");
   const safeEmail = escapeHtml(input.email);
   const safeSubject = escapeHtml(input.subject || (isGeneral ? "General enquiry" : "General support"));
   const safeMessage = escapeHtml(input.message).replace(/\n/g, "<br>");
+  const topic = input.subject || (isGeneral ? "New enquiry" : "New support request");
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: sender,
-      to: [recipient],
-      reply_to: input.email,
-      subject: `[VOW ${label}] ${input.subject || (isGeneral ? "New enquiry" : "New support request")}`,
-      html: `<h2>New VOW ${label.toLowerCase()}</h2><p><strong>Reference:</strong> ${escapeHtml(input.id)}</p><p><strong>Name:</strong> ${safeName}</p><p><strong>Reply to:</strong> ${safeEmail}</p><p><strong>Topic:</strong> ${safeSubject}</p><hr><p>${safeMessage}</p>`,
-      text: `New VOW ${label.toLowerCase()}\nReference: ${input.id}\nName: ${input.name || "Not provided"}\nReply to: ${input.email}\nTopic: ${input.subject || (isGeneral ? "General enquiry" : "General support")}\n\n${input.message}`,
-    }),
+  const notification = await dispatchVowEmail({
+    event_key: `website-contact-${input.channel}-${input.id}`,
+    department,
+    email_type: "transactional",
+    template_key: "website-contact-notification",
+    to: recipient,
+    reply_to: input.email,
+    subject: `[VOW ${label}] ${topic}`,
+    text: `New VOW ${label.toLowerCase()}\nReference: ${input.id}\nName: ${input.name || "Not provided"}\nReply to: ${input.email}\nTopic: ${topic}\n\n${input.message}`,
+    html: `<h2>New VOW ${label.toLowerCase()}</h2><p><strong>Reference:</strong> ${escapeHtml(input.id)}</p><p><strong>Name:</strong> ${safeName}</p><p><strong>Reply to:</strong> ${safeEmail}</p><p><strong>Topic:</strong> ${safeSubject}</p><hr><p>${safeMessage}</p>`,
+    metadata: { contact_submission_id: input.id, channel: input.channel },
   });
 
-  if (!response.ok) {
-    console.error(`contact-email-send-failed-${input.channel}`, response.status);
-    return false;
-  }
-  return true;
+  const greeting = input.name ? `Hi ${input.name},` : "Hi there,";
+  const acknowledgement = await dispatchVowEmail({
+    event_key: `website-contact-ack-${input.channel}-${input.id}`,
+    department,
+    email_type: "transactional",
+    template_key: "website-contact-acknowledgement",
+    to: input.email,
+    subject: "We received your message",
+    text: `${greeting}\n\nThank you for contacting VOW. We have received your message and our team will review it. If a response is needed, we will reply to this email address.\n\nReference: ${input.id}\n\nThe VOW Team\nhttps://vowglobal.online`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:auto;color:#202020;line-height:1.6"><p>${escapeHtml(greeting)}</p><p>Thank you for contacting VOW. We have received your message and our team will review it. If a response is needed, we will reply to this email address.</p><p style="font-size:12px;color:#666">Reference: ${escapeHtml(input.id)}</p><p>The VOW Team<br><a href="https://vowglobal.online">vowglobal.online</a></p></div>`,
+    metadata: { contact_submission_id: input.id, channel: input.channel },
+  });
+
+  if (!notification.accepted) console.error("contact-email-send-failed", input.channel, notification.status);
+  if (!acknowledgement.accepted) console.error("contact-acknowledgement-send-failed", acknowledgement.status);
+  return notification.accepted;
 }
 
 type WaitlistRecord = {
@@ -106,16 +132,6 @@ async function sendWaitlistConfirmation(row: WaitlistRecord): Promise<WaitlistDe
     return { email_status: "failed", accepted: false };
   }
 
-  const resendKey = Deno.env.get("RESEND_API_KEY")?.trim();
-  if (!resendKey) {
-    await db.from("vow_waitlist").update({
-      email_status: "failed",
-      email_error: "Resend API key is not configured.",
-    }).eq("id", row.id);
-    console.error("[VOW Waitlist Email] Resend API key is not configured.");
-    return { email_status: "failed", accepted: false };
-  }
-
   // Compare-and-set claim: only one concurrent request can move this row into sending.
   const claim = await db.from("vow_waitlist")
     .update({
@@ -144,48 +160,33 @@ async function sendWaitlistConfirmation(row: WaitlistRecord): Promise<WaitlistDe
   };
 
   const { subject, text, html } = buildWaitlistConfirmationEmail();
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendKey}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": `vow-waitlist-confirmation-v2-${row.id}`,
-      },
-      body: JSON.stringify({
-        from: "VOW Team <hello@vowglobal.online>",
-        to: [row.email],
-        reply_to: "hello@vowglobal.online",
-        subject,
-        text,
-        html,
-        tags: [{ name: "category", value: "waitlist-confirmation" }],
-      }),
-    });
-
-    const providerResult = await response.json().catch(() => ({}));
-    const providerMessageId = typeof providerResult?.id === "string" ? providerResult.id.trim() : "";
-    if (!response.ok || !providerMessageId) {
-      console.error("[VOW Waitlist Email] Resend rejected the message; HTTP status:", response.status);
-      return await markFailed(`Resend HTTP ${response.status || "unknown"}`);
-    }
-
-    const acceptedAt = new Date().toISOString();
-    const { error: recordError } = await db.from("vow_waitlist").update({
-      email_status: "accepted",
-      email_provider_message_id: providerMessageId,
-      email_accepted_at: acceptedAt,
-      email_error: null,
-    }).eq("id", row.id);
-
-    if (recordError) {
-      console.error("[VOW Waitlist Email] Provider accepted the message but the status update failed; database code:", recordError.code || "unknown");
-    }
-    return { email_status: "accepted", accepted: true };
-  } catch {
-    console.error("[VOW Waitlist Email] Resend request failed.");
-    return await markFailed("Resend request could not be completed.");
+  const delivery = await dispatchVowEmail({
+    event_key: `waitlist-confirmation-${row.id}`,
+    department: "hello",
+    email_type: "transactional",
+    template_key: "waitlist-confirmation",
+    to: row.email,
+    subject,
+    text,
+    html,
+    metadata: { waitlist_id: row.id },
+  });
+  if (!delivery.accepted || !delivery.provider_message_id) {
+    return await markFailed(`Shared email dispatch ${delivery.status}`);
   }
+
+  const acceptedAt = new Date().toISOString();
+  const { error: recordError } = await db.from("vow_waitlist").update({
+    email_status: "accepted",
+    email_provider_message_id: delivery.provider_message_id,
+    email_accepted_at: acceptedAt,
+    email_error: null,
+  }).eq("id", row.id);
+
+  if (recordError) {
+    console.error("[VOW Waitlist Email] Provider accepted the message but the status update failed; database code:", recordError.code || "unknown");
+  }
+  return { email_status: "accepted", accepted: true };
 }
 
 function clientAddress(req: Request) {
