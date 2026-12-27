@@ -6,7 +6,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-vow-border bg-vow-bg text-vow-ink">
       <div className="container-site py-14">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div>
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-7 text-vow-muted">{site.tagline}</p>
