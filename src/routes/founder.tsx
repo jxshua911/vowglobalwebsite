@@ -48,6 +48,6 @@ function Founder() {
       <div><p className="vow-label">02</p><h3 className="mt-5 text-2xl">Build</h3><p className="mt-3 leading-7 text-vow-muted">Ideas become meaningful when they work in the real world.</p></div>
       <div><p className="vow-label">03</p><h3 className="mt-5 text-2xl">Follow through</h3><p className="mt-3 leading-7 text-vow-muted">The best work is the work you keep showing up for.</p></div>
     </div></div></section>
-    <section className="container-site py-20 sm:py-24"><div className="flex flex-col gap-8 border-t border-vow-border pt-8 md:flex-row md:items-end md:justify-between"><div><p className="vow-label">Want to talk?</p><h2 className="mt-4 text-[clamp(2.6rem,5vw,4.5rem)] leading-[.9]">Let's build something useful.</h2></div><Link to="/support" className="vow-btn-primary">Get in touch</Link></div></section>
+    <section className="container-site py-20 sm:py-24"><div className="flex flex-col gap-8 border-t border-vow-border pt-8 md:flex-row md:items-end md:justify-between"><div><p className="vow-label">Want to talk?</p><h2 className="mt-4 text-[clamp(2.6rem,5vw,4.5rem)] leading-[.9]">Let's build something useful.</h2></div><Link to="/support" hash="contact" className="vow-btn-primary">Get in touch</Link></div></section>
   </>;
 }

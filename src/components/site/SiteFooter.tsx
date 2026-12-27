@@ -17,6 +17,7 @@ export function SiteFooter() {
               <li><Link to="/founder">Founder</Link></li>
               <li><Link to="/support">Support</Link></li>
               <li><Link to="/early-access">Get early access</Link></li>
+              <li><a href="https://www.tiktok.com/@vowglobal" target="_blank" rel="noopener noreferrer">TikTok</a></li>
             </ul>
           </nav>
           <nav>
