@@ -129,6 +129,23 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <section aria-labelledby="vow-social-heading" className="border-t border-vow-border bg-vow-bg">
+        <div className="container-site py-16 sm:py-20">
+          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="vow-label">Stay connected</p>
+              <h2 id="vow-social-heading" className="mt-4 text-[clamp(2.3rem,4.5vw,3.8rem)] leading-[.95]">Follow VOW.</h2>
+              <p className="mt-4 max-w-[48ch] leading-[1.75] text-vow-muted">Follow our journey, get product updates and see what we're building.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://www.instagram.com/vowglobal" target="_blank" rel="noopener noreferrer" className="vow-btn-ghost">Instagram <span aria-hidden>↗</span></a>
+              <a href="https://www.tiktok.com/@vowglobal" target="_blank" rel="noopener noreferrer" className="vow-btn-ghost">TikTok <span aria-hidden>↗</span></a>
+              <a href="https://www.linkedin.com/company/vow-global" target="_blank" rel="noopener noreferrer" className="vow-btn-ghost">LinkedIn <span aria-hidden>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
